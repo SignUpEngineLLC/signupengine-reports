@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Champs Pathway | Wireframe</title>
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff}
+a{color:#222}
+.wbtn{background:none;border:0;cursor:pointer;font:inherit;color:inherit;padding:0;text-align:left}
+.wbtn:focus-visible{outline:3px solid #999;outline-offset:3px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
+.cols3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+@media(max-width:860px){.cols,.cols3{grid-template-columns:minmax(0,1fr);gap:24px}}
+@media(max-width:600px){.dot{width:52px!important;height:52px!important}.dotlabel{font-size:13px!important}}
+</style>
+</head><body>
+<template id="t">
+
+<div style="width: 100%; font-family: 'Balsamiq Sans', 'Comic Sans MS', sans-serif; color: #222; font-size: 17px; line-height: 1.5">
+
+<section style="padding: 32px max(5vw, 20px) 56px; background: #fff">
+<div style="max-width: 1160px; margin: 0 auto">
+<h2 style="margin: 24px 0 0; text-align: center; font-size: 52px; line-height: 1.1">Junior Tennis Programs</h2>
+<p style="margin: 12px 0 0; text-align: center; font-size: 21px; font-weight: 700; color: #444">For Beginner to Intermediate Players (Ages 3–18)</p>
+<div class="cols3" style="margin-top: 40px; align-items: stretch">
+<div style="border-top: 10px solid #bbb">
+<div role="img" aria-label="Photo placeholder" style="position: relative; height: 100%; min-height: 400px; background: #e6e6e6; border: 2px solid #bbb; border-top: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0"><line x1="0" y1="0" x2="100" y2="100" stroke="#c4c4c4" stroke-width="2" vector-effect="non-scaling-stroke"></line><line x1="100" y1="0" x2="0" y2="100" stroke="#c4c4c4" stroke-width="2" vector-effect="non-scaling-stroke"></line></svg>
+<span style="position: relative; background: #e6e6e6; padding: 6px 16px; font-size: 18px; font-weight: 700; color: #666">Photo</span>
+</div>
+</div>
+<div style="background: #f0f0f0; padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 26px" aria-hidden="true">
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 12px; width: 100%; background: #d6d6d6; border-radius: 6px"></div><div style="height: 12px; width: 96%; background: #d6d6d6; border-radius: 6px"></div><div style="height: 12px; width: 40%; background: #d6d6d6; border-radius: 6px"></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 12px; width: 100%; background: #d6d6d6; border-radius: 6px"></div><div style="height: 12px; width: 72%; background: #d6d6d6; border-radius: 6px"></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 12px; width: 100%; background: #d6d6d6; border-radius: 6px"></div><div style="height: 12px; width: 94%; background: #d6d6d6; border-radius: 6px"></div><div style="height: 12px; width: 30%; background: #d6d6d6; border-radius: 6px"></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #ededed; padding: 48px max(5vw, 20px) 40px">
+<div style="max-width: 1160px; margin: 0 auto">
+<h1 style="margin: 0; font-size: 44px; line-height: 1.1">The Future Champs Pathway</h1>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 620px" aria-hidden="true">
+<div style="height: 12px; background: #c9c9c9; border-radius: 6px"></div>
+<div style="height: 12px; width: 78%; background: #c9c9c9; border-radius: 6px"></div>
+</div>
+<div style="position: relative; margin-top: 40px">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; top: 44px; border-top: 3px dashed #aaa"></div>
+<div style="position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="5">
+<button class="wbtn" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px">
+<span class="dot" style="display: flex; align-items: center; justify-content: center; width: 88px; height: 88px; border-radius: 50%; box-sizing: border-box; {{s.dotStyle}}"><sc-if value="{{s.isHp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.7.7-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.7z" fill="none" stroke="#555" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{s.notHp}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><path d="M24 18 C40 36 40 64 24 82" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="5" stroke-linecap="round"></path><path d="M76 18 C60 36 60 64 76 82" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="5" stroke-linecap="round"></path></svg></sc-if></span>
+<span class="dotlabel" style="font-size: 17px; font-weight: 700; {{s.labelStyle}}">{{s.name}}</span>
+<span style="font-size: 14px; color: #666; margin-top: -8px">{{s.ages}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 28px 0 0; text-align: center"><a href="#start" style="color: #222; font-weight: 700; font-size: 19px; text-decoration: underline; text-decoration-color: #888; text-decoration-thickness: 3px; text-underline-offset: 7px">Where does my child start?</a></p>
+</div>
+</section>
+
+<section style="padding: 56px max(5vw, 20px) 24px">
+<div class="cols" style="max-width: 1160px; margin: 0 auto">
+<div>
+<p style="margin: 0; font-size: 15px; color: #666">{{cur.levels}} · {{cur.ages}}</p>
+<h2 style="margin: 4px 0 0; font-size: 34px; line-height: 1.1">{{cur.name}}</h2>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px" aria-hidden="true">
+<div style="height: 12px; background: #d6d6d6; border-radius: 6px"></div>
+<div style="height: 12px; background: #d6d6d6; border-radius: 6px"></div>
+<div style="height: 12px; width: 60%; background: #d6d6d6; border-radius: 6px"></div>
+</div>
+<div style="margin-top: 22px; display: flex; flex-direction: column; gap: 10px" aria-hidden="true">
+<div style="height: 12px; background: #d6d6d6; border-radius: 6px"></div>
+<div style="height: 12px; width: 94%; background: #d6d6d6; border-radius: 6px"></div>
+<div style="height: 12px; width: 48%; background: #d6d6d6; border-radius: 6px"></div>
+</div>
+<div role="img" aria-label="Photo placeholder" style="position: relative; margin-top: 28px; aspect-ratio: 4 / 3; background: #e6e6e6; border: 2px solid #bbb; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" aria-hidden="true" style="position: absolute; inset: 0"><line x1="0" y1="0" x2="100" y2="100" stroke="#c4c4c4" stroke-width="2" vector-effect="non-scaling-stroke"></line><line x1="100" y1="0" x2="0" y2="100" stroke="#c4c4c4" stroke-width="2" vector-effect="non-scaling-stroke"></line></svg>
+<span style="position: relative; background: #e6e6e6; padding: 6px 16px; font-size: 18px; font-weight: 700; color: #666">Photo</span>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="4">
+<div style="border: 2px solid {{r.border}}; border-radius: 12px; background: #fff">
+<button class="wbtn" onClick="{{r.toggle}}" aria-expanded="{{r.open}}" style="width: 100%; display: flex; align-items: center; gap: 14px; padding: 14px 18px; min-height: 44px">
+<span style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #999; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px"><sc-if value="{{r.isHp}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5l2.9 6.2 6.7.7-5 4.6 1.4 6.6L12 17.3 6 20.6l1.4-6.6-5-4.6 6.7-.7z" fill="none" stroke="#555" stroke-width="2" stroke-linejoin="round"></path></svg></sc-if><sc-if value="{{r.notHp}}" hint-placeholder-val="{{true}}">{{r.badge}}</sc-if></span>
+<span style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+<span><strong style="font-size: 18px">{{r.title}}</strong> <span style="font-size: 14px; color: #666">{{r.ages}}</span></span>
+<span aria-hidden="true" style="display: block; height: 10px; width: 70%; background: #e0e0e0; border-radius: 5px"></span>
+</span>
+<span aria-hidden="true" style="font-size: 22px; color: #666">{{r.chev}}</span>
+</button>
+<sc-if value="{{r.open}}" hint-placeholder-val="{{false}}">
+<div style="padding: 0 18px 18px 76px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; color: #555">What they’ll work on</p>
+<div style="display: flex; flex-direction: column; gap: 8px" aria-hidden="true">
+<div style="height: 10px; width: 92%; background: #e3e3e3; border-radius: 5px"></div>
+<div style="height: 10px; width: 84%; background: #e3e3e3; border-radius: 5px"></div>
+<div style="height: 10px; width: 70%; background: #e3e3e3; border-radius: 5px"></div>
+</div>
+<div style="border: 2px dashed #bbb; border-radius: 8px; padding: 10px 14px; font-size: 14px; color: #555">Moves up when… · Next step</div>
+<sc-if value="{{r.canRegister}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{r.ctas}}" as="c" hint-placeholder-count="1"><sc-if value="{{c.live}}" hint-placeholder-val="{{true}}"><a href="{{c.url}}" target="_blank" rel="noopener" style="display: inline-block; background: #444; color: #fff; font-weight: 700; font-size: 15px; padding: 10px 20px; border-radius: 999px; text-decoration: none">{{c.label}}</a></sc-if><sc-if value="{{c.dead}}" hint-placeholder-val="{{false}}"><span style="display: inline-block; background: #444; color: #fff; font-weight: 700; font-size: 15px; padding: 10px 20px; border-radius: 999px; text-decoration: none">{{c.label}}</span></sc-if></sc-for></div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="start" style="padding: 40px max(5vw, 20px) 56px; scroll-margin-top: 16px">
+<div style="max-width: 1160px; margin: 0 auto; box-sizing: border-box; border: 2px solid #999; border-radius: 16px; padding: 48px 32px; text-align: center">
+<div style="max-width: 640px; margin: 0 auto">
+<h2 style="margin: 0; font-size: 32px; line-height: 1.15">Where does my child start?</h2>
+<p style="margin: 22px 0 10px; font-weight: 700">Has your child played tennis before?</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center">
+<sc-for list="{{exps}}" as="e" hint-placeholder-count="2">
+<button class="wbtn" onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="min-height: 44px; padding: 8px 18px; border-radius: 999px; font-weight: 700; {{e.style}}">{{e.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{showAge}}" hint-placeholder-val="{{true}}">
+<p style="margin: 22px 0 10px; font-weight: 700">How old is your child?</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center">
+<sc-for list="{{ages}}" as="a" hint-placeholder-count="5">
+<button class="wbtn" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="min-width: 64px; min-height: 44px; padding: 8px 14px; border-radius: 10px; font-weight: 700; text-align: center; {{a.style}}">{{a.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+<div style="margin-top: 26px; background: #f0f0f0; border-radius: 12px; padding: 22px 24px" aria-live="polite">
+<p style="margin: 0; font-size: 22px; font-weight: 700">{{result.title}}</p>
+<div aria-hidden="true" style="margin: 12px auto 0; height: 10px; width: 80%; background: #d6d6d6; border-radius: 5px"></div>
+<div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center"><sc-for list="{{result.ctas}}" as="c" hint-placeholder-count="1"><span style="display: inline-block; background: #444; color: #fff; font-weight: 700; font-size: 15px; padding: 10px 20px; border-radius: 999px; text-decoration: none">{{c.label}}</span></sc-for></div>
+</div>
+<h3 style="margin: 44px 0 0; font-size: 21px">How moving up works</h3>
+<div style="margin-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 9px" aria-hidden="true">
+<div style="height: 10px; width: 100%; background: #d6d6d6; border-radius: 5px"></div>
+<div style="height: 10px; width: 88%; background: #d6d6d6; border-radius: 5px"></div>
+<div style="height: 10px; width: 64%; background: #d6d6d6; border-radius: 5px"></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="padding: 40px max(5vw, 20px) 64px; background: #fff">
+<div style="max-width: 1160px; margin: 0 auto">
+<span style="display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #777; border: 2px dashed #bbb; border-radius: 999px; padding: 4px 14px">Content below</span>
+<div style="margin-top: 24px; border: 2px dashed #bbb; border-radius: 16px; padding: 32px" aria-hidden="true">
+<div style="height: 22px; width: 38%; background: #cfcfcf; border-radius: 11px"></div>
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 10px; max-width: 760px"><div style="height: 12px; width: 100%; background: #d6d6d6; border-radius: 6px"></div><div style="height: 12px; width: 84%; background: #d6d6d6; border-radius: 6px"></div></div>
+<div class="cols3" style="margin-top: 28px; gap: 20px; grid-template-columns: repeat(3, minmax(0, 1fr))">
+<sc-for list="{{blocks}}" as="k" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 10px"><div style="aspect-ratio: 4 / 3; background: #e6e6e6; border-radius: 10px"></div><div style="height: 10px; width: 90%; background: #d6d6d6; border-radius: 5px"></div><div style="height: 10px; width: 70%; background: #d6d6d6; border-radius: 5px"></div></div></sc-for>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+</template><div id="root"></div>
+<script>
+class DCLogic{constructor(p){this.props=p||{};this.state={}} setState(o){Object.assign(this.state,o);draw()}}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { stage: 'red', open: 'L11', exp: 'new', age: '5-8' };
+  }
+  renderVals() {
+    const st = this.state;
+    // Wireframe: only Level 11 links to Club Automation, as a sample. The rest are placeholders.
+    const pl = (label) => ({ label, live: false, dead: true });
+    const one = (lvl) => [pl('Register for ' + lvl)];
+    const REG = { L11: [{ label: 'Register for Level 11', url: 'https://jtcc.clubautomation.com/calendar/event-info?id=136868', live: true, dead: false }], L10: [pl('Register for ages 5–6'), pl('Register for ages 7–8')], L9: one('Level 9'), L8: one('Level 8'), L7: one('Level 7'), L6: one('Level 6'), L5: one('Level 5'), L4: one('Level 4'), L3: one('Level 3'), L2: one('Level 2'), L1: one('Level 1'), SRS: [pl('Register for SRS, ages 9–10'), pl('Register for SRS, ages 11–12'), pl('Register for SRS, ages 13–18')] };
+    const S = [
+      { id: 'red', name: 'Red ball', short: 'Red', color: '#D9473A', ages: 'Ages 3–9', levels: 'Levels 11–8 + SRS', rows: [['L11', '11', 'Level 11', 'Ages 3–5'], ['L10', '10', 'Level 10', 'Ages 5–8'], ['L9', '9', 'Level 9', 'Ages 6–9'], ['L8', '8', 'Level 8', 'Ages 6–9'], ['SRS', '9+', 'SRS', 'Ages 9–18']] },
+      { id: 'orange', name: 'Orange ball', short: 'Orange', color: '#F08D2B', ages: 'Ages 8–12', levels: 'Levels 7–5', rows: [['L7', '7', 'Level 7', 'Ages 8–11'], ['L6', '6', 'Level 6', 'Ages 9–12'], ['L5', '5', 'Level 5', 'Ages 9–12']] },
+      { id: 'green', name: 'Green ball', short: 'Green', color: '#97C93F', ages: 'Ages 11–13', levels: 'Levels 4–3', rows: [['L4', '4', 'Level 4', 'Ages 11–13'], ['L3', '3', 'Level 3', 'Ages 11–13']] },
+      { id: 'yellow', name: 'Yellow ball', short: 'Yellow', color: '#F2CB30', ages: 'Ages 13–18', levels: 'Levels 2–1', rows: [['L2', '2', 'Level 2', 'Ages 13–18'], ['L1', '1', 'Level 1', 'Ages 13–18']] },
+      { id: 'hp', name: 'High Performance', short: 'HP', color: '#ffffff', ages: 'Tournament players', levels: 'Junior Champs, Champs II, Champs I', rows: [['JC', 'JC', 'Junior Champs', 'Ages 8–11'], ['C2', 'C2', 'Champs II', '8th grade and high school'], ['C1', 'C1', 'Champs I', 'Top program']] }
+    ];
+    const stages = S.map((s) => {
+      const on = s.id === st.stage;
+      return { ...s, isHp: s.id === 'hp', notHp: s.id !== 'hp', pressed: on ? 'true' : 'false',
+        dotStyle: 'background:' + s.color + ';' + (s.id === 'hp' ? 'border:3px solid #999;' : '') + (on ? 'box-shadow:0 0 0 5px #ededed,0 0 0 8px #555' : ''),
+        labelStyle: on ? 'text-decoration:underline;text-underline-offset:5px' : '',
+        pick: () => this.setState({ stage: s.id, open: s.rows[0][0] }) };
+    });
+    const cur = S.find((s) => s.id === st.stage);
+    const rows = cur.rows.map(([id, badge, title, ages]) => {
+      const open = id === st.open;
+      return { id, badge, title, ages, open, isHp: st.stage === 'hp', notHp: st.stage !== 'hp', chev: open ? '−' : '+', border: open ? '#666' : '#ccc',
+        canRegister: !!REG[id], ctas: REG[id] || [], toggle: () => this.setState({ open: open ? '' : id }) };
+    });
+    const pill = (on) => on ? 'background:#444;color:#fff;border:2px solid #444' : 'background:#fff;color:#444;border:2px solid #444';
+    const exps = [['new', 'Not yet'], ['played', 'Yes, they have']].map(([id, label]) => ({ label, on: id === st.exp ? 'true' : 'false', style: pill(id === st.exp), pick: () => this.setState({ exp: id }) }));
+    const ages = [['3-5', '3–5'], ['5-8', '5–8'], ['9-10', '9–10'], ['11-12', '11–12'], ['13', '13–18']].map(([id, label]) => ({ label, on: id === st.age ? 'true' : 'false', style: id === st.age ? 'background:#444;color:#fff;border:2px solid #444' : 'background:#fff;color:#222;border:2px solid #bbb', pick: () => this.setState({ age: id }) }));
+    let result;
+    if (st.exp === 'played') result = { title: 'Your next step is the placement quiz', ctas: [pl('Take the placement quiz')] };
+    else if (st.age === '3-5') result = { title: 'Start at Level 11', ctas: REG.L11 };
+    else if (st.age === '5-8') result = { title: 'Start at Level 10', ctas: REG.L10 };
+    else result = { title: 'Start in SRS', ctas: [REG.SRS[{ '9-10': 0, '11-12': 1, '13': 2 }[st.age]]] };
+    return { stages, cur, rows, exps, ages, showAge: st.exp !== 'played', result, blocks: [1, 2, 3] };
+  }
+}
+
+const c=new Component({});
+function look(path,scope){path=path.trim();if(path==='true')return true;if(path==='false')return false;let v=scope;for(const k of path.split('.')){if(v==null)return undefined;v=v[k]}return v}
+function interp(str,scope){return str.replace(/\{\{([^}]+)\}\}/g,(m,p)=>{const v=look(p,scope);return typeof v==='function'?'':(v==null?'':v)})}
+function render(node,scope,parent){
+ for(const n of node.childNodes){
+  if(n.nodeType===3){parent.appendChild(document.createTextNode(interp(n.textContent,scope)));continue}
+  if(n.nodeType!==1)continue;
+  const tag=n.localName;
+  if(tag==='sc-for'){const m=n.getAttribute('list').match(/\{\{(.+)\}\}/);const list=look(m[1],scope)||[];const as=n.getAttribute('as');list.forEach((it,i)=>{const sc=Object.assign(Object.create(scope),{[as]:it,$index:i});render(n,sc,parent)});continue}
+  if(tag==='sc-if'){const m=n.getAttribute('value').match(/\{\{(.+)\}\}/);if(look(m[1],scope))render(n,scope,parent);continue}
+  const el=n.namespaceURI==='http://www.w3.org/1999/xhtml'?document.createElement(tag):document.createElementNS(n.namespaceURI,tag);
+  for(const a of n.attributes){
+   if(/^on/i.test(a.name)){const m=a.value.match(/\{\{(.+)\}\}/);const fn=m&&look(m[1],scope);if(typeof fn==='function')el.addEventListener('click',fn);continue}
+   if(a.name.startsWith('hint-'))continue;
+   el.setAttribute(a.name,interp(a.value,scope))}
+  render(n.content||n,scope,el);parent.appendChild(el)}
+}
+function draw(){const root=document.getElementById('root');const f=document.createDocumentFragment();render(document.getElementById('t').content,c.renderVals(),f);root.replaceChildren(f)}
+draw();
+</script></body></html>

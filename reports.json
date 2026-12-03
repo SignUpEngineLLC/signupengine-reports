@@ -44,8 +44,15 @@
         "protected": true
       },
       {
+        "slug": "future-champs-pathway/wireframe-v2",
+        "title": "Future Champs Pathway, wireframe version 2",
+        "note": "Page wireframe · December 2026",
+        "kind": "prototype",
+        "protected": false
+      },
+      {
         "slug": "future-champs-pathway/wireframe",
-        "title": "Future Champs Pathway, wireframe",
+        "title": "Future Champs Pathway, wireframe version 1",
         "note": "Page wireframe · December 2026",
         "kind": "prototype",
         "protected": true
