@@ -18,6 +18,12 @@
         "title": "Tennis 101 Program Report",
         "note": "July and October 2026 sessions · orders through 30 September 2026",
         "protected": false
+      },
+      {
+        "slug": "2026-12-tennis-101-review",
+        "title": "Tennis 101 Program Review",
+        "note": "July, October and January sessions · 11 June to 7 December 2026",
+        "protected": false
       }
     ]
   },
