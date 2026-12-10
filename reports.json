@@ -27,6 +27,18 @@
       }
     ]
   },
+  "signupengine": {
+    "name": "SignUpEngine",
+    "reports": [
+      {
+        "slug": "new-player-value-simulator",
+        "title": "New Player Value Simulator",
+        "note": "Interactive calculator · December 2026",
+        "section": "Tools",
+        "protected": false
+      }
+    ]
+  },
   "usta-national-campus": {
     "name": "USTA National Campus",
     "reports": [

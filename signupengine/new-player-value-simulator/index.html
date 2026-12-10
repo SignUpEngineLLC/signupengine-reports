@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Player Value Simulator</title>
+<meta name="claude:search" content="A simple visual simulator that shows what one new adult beginner tennis player is worth to a club in their first year compared with what they pay for their first program. A dot graphic shows a year of new players taking the next level and going year-round, with dollars under each group, a total card, and a payback panel for a system's yearly cost.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, visual, one point
+   IDEA: one new player is worth far more than their first program
+   PICTURE: dot flow with dollars under each group and a total card attached, like the JTCC graphic
+   COLOUR and TYPE: white, ink, blue players, green year-round; Inter
+   LAYOUT: title and timeframe, the graphic with its card, one slim input row, payback */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f131a);--panel:light-dark(#F3F6FB,#171c25);--line:light-dark(#E2E7EF,#2a313d);--ink:light-dark(#1A2233,#E9EDF3);--muted:light-dark(#5B6678,#9AA5B6);--ltn:light-dark(#2F62B8,#6E9BE8);--ltnP:light-dark(#C9D6EC,#2C3A55);--yr:light-dark(#6FA324,#9ACD55);--plus:light-dark(#EEF6E0,#1C2814);--plusInk:light-dark(#3E6B0E,#B5DB7E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+.wrap{max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,44px) max(4vw,16px)}
+input{font:inherit;color:var(--ink)}
+input:focus-visible{outline:3px solid var(--ltn);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.head{margin-bottom:40px}
+.sub{margin:12px 0 0;max-width:780px;line-height:1.45}
+.sub .s1{display:block;font-size:clamp(17px,1.7vw,20px);font-weight:600;color:var(--ink)}
+.sub .s2{display:block;font-size:clamp(15px,1.4vw,17px);color:var(--muted);margin-top:2px}
+.sub .s2 b{color:var(--ltn);font-weight:700}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;font-weight:800;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.tf{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;font-size:15px;color:var(--muted)}
+.tf label{display:flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;cursor:pointer;min-height:36px}
+.tf input{width:17px;height:17px;accent-color:var(--ink);margin:0}
+
+.main{display:grid;grid-template-columns:minmax(0,1fr) 272px;gap:22px;align-items:stretch}
+.fig svg{display:block;width:100%;height:auto;overflow:visible}
+.d-ltn{fill:var(--ltn)}.d-ltnP{fill:var(--ltnP)}.d-yr{fill:var(--yr)}.l-ltn{stroke:var(--ltn)}.l-yr{stroke:var(--yr)}
+.hd{font:800 14px Inter,sans-serif;letter-spacing:.08em;fill:var(--ink)}.hs{font:14px Inter,sans-serif;fill:var(--muted)}
+.big{font:800 50px Inter,sans-serif;fill:var(--ltn);letter-spacing:-.01em}.bl{font:700 17px Inter,sans-serif;fill:var(--ink)}.bs{font:15px Inter,sans-serif;fill:var(--muted)}.bm{font:800 26px Inter,sans-serif;fill:var(--ink)}
+.dl{font:700 18px Inter,sans-serif;fill:var(--ink)}.usd{font:800 19px Inter,sans-serif}
+.pt1{font:700 12.5px Inter,sans-serif;fill:var(--ink)}.pt2{font:11.5px Inter,sans-serif;fill:var(--muted)}
+.pill path{fill:var(--bg);stroke:light-dark(#C5CEDB,#3a4250);stroke-width:1.2}
+.vd{font:800 26px Inter,sans-serif}.vl{font:700 13px Inter,sans-serif;fill:var(--ink)}.vu{font:800 17px Inter,sans-serif}.vs{font:12px Inter,sans-serif;fill:var(--muted)}
+
+.card{background:var(--panel);border-radius:14px;padding:18px 18px;display:flex;flex-direction:column;align-self:center}
+.card .k{font-size:11px;font-weight:800;letter-spacing:.07em;color:var(--muted)}
+.card .tot{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:4px 0 2px;color:var(--ink)}
+.card .tot em{font-style:normal;color:var(--yr)}
+.card .n{font-size:13px;color:var(--muted)}
+.card hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.card .one{margin-top:4px}
+.card .one b{font-size:28px;font-weight:800;color:var(--ltn);letter-spacing:-.015em}
+.card .one b{display:block;line-height:1.1}.card .one span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.card .one strong{font-weight:700;color:var(--ink)}
+.plus{margin-top:12px;background:var(--plus);border-radius:10px;padding:11px 13px}
+.plus .k{color:var(--plusInk);margin-bottom:8px}
+.plus ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.plus li{font-size:12.5px;font-weight:600;padding-left:14px;position:relative;white-space:nowrap}
+.plus li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:2px;background:var(--yr)}
+@media (max-width:900px){.main{grid-template-columns:1fr}}
+
+.left{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.ctl{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr) minmax(0,1.3fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:14px}
+.cg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;color:var(--muted)}
+.ck{flex-basis:100%;font-size:12px;font-weight:800;letter-spacing:.07em;color:var(--ink)}
+.cg .box{width:84px}.cg .box.s{width:68px}.cg .box.w{width:108px}
+@media (max-width:700px){.ctl{grid-template-columns:1fr}}
+.inputs{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:18px;padding:12px 18px;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;color:var(--muted)}
+.inputs .g{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.box{display:inline-flex;align-items:center;height:38px;width:86px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 9px}
+.box.s{width:72px}
+.box:focus-within{border-color:var(--ltn)}
+.box b,.box i{color:var(--muted);font-weight:600;font-style:normal;font-size:13px}
+.box b{margin-right:2px}.box i{margin-left:2px}
+.box input{border:0;background:none;width:100%;font-size:15px;font-weight:700;outline:none}
+.pay{display:grid;grid-template-columns:280px minmax(0,1fr);gap:28px;align-items:center;margin-top:18px;background:var(--panel);border-radius:16px;padding:22px 24px}
+.pq .k{font-size:12px;font-weight:800;letter-spacing:.07em;color:var(--muted);margin-bottom:10px}
+.pq label{display:flex;flex-direction:column;gap:14px;font-size:15px;font-weight:600}
+.pq .box{width:150px;height:44px}
+.pa .pn{font-size:18px;font-weight:700}.pa .pn b{font-size:44px;font-weight:800;color:var(--yr);letter-spacing:-.015em;margin-right:8px}
+.pa .pc{font-size:15px;color:var(--muted);margin-top:2px}
+.pa{min-height:136px;display:flex;flex-direction:column;justify-content:center}
+.pa.reveal{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pdots{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}.pdots i{width:12px;height:12px;border-radius:50%;background:var(--ltnP)}.pdots i.on{background:var(--yr)}
+@media (max-width:760px){.pay{grid-template-columns:1fr}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 20px;margin-top:22px;padding:0 4px;font-size:13px;color:var(--muted)}
+.foot button{font:600 13px Inter,sans-serif;color:var(--muted);background:none;border:1px solid var(--line);border-radius:16px;height:34px;padding:0 14px;cursor:pointer}
+.foot button:hover{color:var(--ink);border-color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>What one new player is really worth</h1>
+    <p class="sub"><span class="s1">See how one new player adds up over their first year.</span><span class="s2">Every player who stays is worth <b>far more</b> than their first program.</span></p>
+  </div>
+
+  <div class="main">
+    <div class="left">
+    <div class="fig"><svg id="viz" viewBox="0 0 930 300" role="img" aria-label="New players moving up a level and going year-round, with revenue for each group"><path d="M311.8 43.0Q433.1 111.9 554.3 83.8" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M283.3 50.2Q405.2 113.4 527.2 88.7" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M294.3 83.8Q444.4 118.2 594.5 93.7" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M352.9 103.6Q464.2 120.8 575.5 94.8" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M374.5 105.0Q460.1 121.7 545.7 100.5" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M214.9 108.4Q370.2 123.0 525.4 107.9" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M245.6 110.6Q403.6 123.6 561.6 110.2" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M322.4 113.8Q452.4 124.4 582.4 113.8" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M340.6 119.1Q470.6 125.8 600.6 119.1" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M230.1 121.5Q383.2 126.7 536.4 123.8" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M289.8 137.4Q428.9 129.2 568.0 128.0" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M371.1 147.5Q441.9 130.7 512.7 130.0" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M256.0 158.7Q402.9 133.0 549.8 137.4" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M233.6 162.1Q412.3 133.7 591.0 139.3" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M275.2 163.2Q401.5 134.1 527.8 141.3" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M365.6 174.5Q469.2 135.9 572.9 144.8" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M254.2 177.5Q403.4 137.7 552.5 155.9" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M346.6 179.3Q470.8 138.1 595.1 157.6" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M234.5 182.2Q384.8 139.2 535.2 163.2" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M310.9 191.6Q441.2 140.5 571.5 164.6" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M328.8 198.7Q443.2 143.1 557.7 177.9" fill="none" class="l-ltn" stroke-width="1.5" stroke-opacity="0.320"></path><path d="M594.5 93.7Q712.0 121.5 829.6 110.2" fill="none" class="l-yr" stroke-width="1.5" stroke-opacity="0.450"></path><path d="M575.5 94.8Q690.0 123.3 804.4 123.8" fill="none" class="l-yr" stroke-width="1.5" stroke-opacity="0.450"></path><path d="M512.7 130.0Q674.4 128.2 836.0 128.0" fill="none" class="l-yr" stroke-width="1.5" stroke-opacity="0.450"></path><path d="M527.8 141.3Q672.8 130.8 817.8 137.4" fill="none" class="l-yr" stroke-width="1.5" stroke-opacity="0.450"></path><path d="M557.7 177.9Q699.3 136.3 840.9 144.8" fill="none" class="l-yr" stroke-width="1.5" stroke-opacity="0.450"></path><circle cx="308.0" cy="128.0" r="5.66" class="d-ltnP"></circle><circle cx="289.8" cy="137.4" r="5.66" class="d-ltn"></circle><circle cx="301.6" cy="110.2" r="5.66" class="d-ltnP"></circle><circle cx="312.9" cy="144.8" r="5.66" class="d-ltnP"></circle><circle cx="276.4" cy="123.8" r="5.66" class="d-ltnP"></circle><circle cx="322.4" cy="113.8" r="5.66" class="d-ltn"></circle><circle cx="292.5" cy="155.9" r="5.66" class="d-ltnP"></circle><circle cx="285.7" cy="100.5" r="5.66" class="d-ltnP"></circle><circle cx="331.0" cy="139.3" r="5.66" class="d-ltnP"></circle><circle cx="267.8" cy="141.3" r="5.66" class="d-ltnP"></circle><circle cx="315.5" cy="94.8" r="5.66" class="d-ltnP"></circle><circle cx="311.5" cy="164.6" r="5.66" class="d-ltnP"></circle><circle cx="265.4" cy="107.9" r="5.66" class="d-ltnP"></circle><circle cx="340.6" cy="119.1" r="5.66" class="d-ltn"></circle><circle cx="275.2" cy="163.2" r="5.66" class="d-ltn"></circle><circle cx="294.3" cy="83.8" r="5.66" class="d-ltn"></circle><circle cx="335.1" cy="157.6" r="5.66" class="d-ltnP"></circle><circle cx="252.7" cy="130.0" r="5.66" class="d-ltnP"></circle><circle cx="334.5" cy="93.7" r="5.66" class="d-ltnP"></circle><circle cx="297.7" cy="177.9" r="5.66" class="d-ltnP"></circle><circle cx="267.2" cy="88.7" r="5.66" class="d-ltnP"></circle><circle cx="352.0" cy="135.0" r="5.66" class="d-ltnP"></circle><circle cx="256.0" cy="158.7" r="5.66" class="d-ltn"></circle><circle cx="312.0" cy="74.5" r="5.66" class="d-ltnP"></circle><circle cx="327.8" cy="176.6" r="5.66" class="d-ltnP"></circle><circle cx="245.6" cy="110.6" r="5.66" class="d-ltn"></circle><circle cx="352.9" cy="103.6" r="5.66" class="d-ltn"></circle><circle cx="277.1" cy="182.7" r="5.66" class="d-ltnP"></circle><circle cx="279.6" cy="71.2" r="5.66" class="d-ltnP"></circle><circle cx="354.4" cy="156.6" r="5.66" class="d-ltnP"></circle><circle cx="239.6" cy="143.9" r="5.66" class="d-ltnP"></circle><circle cx="334.3" cy="74.6" r="5.66" class="d-ltnP"></circle><circle cx="310.9" cy="191.6" r="5.66" class="d-ltn"></circle><circle cx="248.2" cy="87.9" r="5.66" class="d-ltnP"></circle><circle cx="366.2" cy="122.5" r="5.66" class="d-ltnP"></circle><circle cx="254.2" cy="177.5" r="5.66" class="d-ltn"></circle><circle cx="300.3" cy="59.6" r="5.66" class="d-ltnP"></circle><circle cx="346.6" cy="179.3" r="5.66" class="d-ltn"></circle><circle cx="230.1" cy="121.5" r="5.66" class="d-ltn"></circle><circle cx="356.6" cy="85.0" r="5.66" class="d-ltnP"></circle><circle cx="287.1" cy="198.8" r="5.66" class="d-ltnP"></circle><circle cx="261.2" cy="66.3" r="5.66" class="d-ltnP"></circle><circle cx="371.1" cy="147.5" r="5.66" class="d-ltn"></circle><circle cx="233.6" cy="162.1" r="5.66" class="d-ltn"></circle><circle cx="326.2" cy="57.2" r="5.66" class="d-ltnP"></circle><circle cx="328.8" cy="198.7" r="5.66" class="d-ltn"></circle><circle cx="230.3" cy="95.0" r="5.66" class="d-ltnP"></circle><circle cx="374.5" cy="105.0" r="5.66" class="d-ltn"></circle><circle cx="260.2" cy="196.0" r="5.66" class="d-ltnP"></circle><circle cx="283.3" cy="50.2" r="5.66" class="d-ltn"></circle><circle cx="365.6" cy="174.5" r="5.66" class="d-ltn"></circle><circle cx="219.4" cy="138.1" r="5.66" class="d-ltnP"></circle><circle cx="353.1" cy="65.6" r="5.66" class="d-ltnP"></circle><circle cx="303.0" cy="210.7" r="5.66" class="d-ltnP"></circle><circle cx="241.4" cy="68.5" r="5.66" class="d-ltnP"></circle><circle cx="384.2" cy="132.3" r="5.66" class="d-ltnP"></circle><circle cx="234.5" cy="182.2" r="5.66" class="d-ltn"></circle><circle cx="311.8" cy="43.0" r="5.66" class="d-ltn"></circle><circle cx="349.1" cy="199.3" r="5.66" class="d-ltnP"></circle><circle cx="214.9" cy="108.4" r="5.66" class="d-ltn"></circle><circle cx="568.0" cy="128.0" r="5.66" class="d-ltn"></circle><circle cx="549.8" cy="137.4" r="5.66" class="d-ltn"></circle><circle cx="561.6" cy="110.2" r="5.66" class="d-ltn"></circle><circle cx="572.9" cy="144.8" r="5.66" class="d-ltn"></circle><circle cx="536.4" cy="123.8" r="5.66" class="d-ltn"></circle><circle cx="582.4" cy="113.8" r="5.66" class="d-ltn"></circle><circle cx="552.5" cy="155.9" r="5.66" class="d-ltn"></circle><circle cx="545.7" cy="100.5" r="5.66" class="d-ltn"></circle><circle cx="591.0" cy="139.3" r="5.66" class="d-ltn"></circle><circle cx="527.8" cy="141.3" r="5.66" class="d-yr"></circle><circle cx="575.5" cy="94.8" r="5.66" class="d-yr"></circle><circle cx="571.5" cy="164.6" r="5.66" class="d-ltn"></circle><circle cx="525.4" cy="107.9" r="5.66" class="d-ltn"></circle><circle cx="600.6" cy="119.1" r="5.66" class="d-ltn"></circle><circle cx="535.2" cy="163.2" r="5.66" class="d-ltn"></circle><circle cx="554.3" cy="83.8" r="5.66" class="d-ltn"></circle><circle cx="595.1" cy="157.6" r="5.66" class="d-ltn"></circle><circle cx="512.7" cy="130.0" r="5.66" class="d-yr"></circle><circle cx="594.5" cy="93.7" r="5.66" class="d-yr"></circle><circle cx="557.7" cy="177.9" r="5.66" class="d-yr"></circle><circle cx="527.2" cy="88.7" r="5.66" class="d-ltn"></circle><circle cx="836.0" cy="128.0" r="5.66" class="d-yr"></circle><circle cx="817.8" cy="137.4" r="5.66" class="d-yr"></circle><circle cx="829.6" cy="110.2" r="5.66" class="d-yr"></circle><circle cx="840.9" cy="144.8" r="5.66" class="d-yr"></circle><circle cx="804.4" cy="123.8" r="5.66" class="d-yr"></circle><g class="pill" data-x="447.89484180678187" data-y="128"><path d="M393.7344948219186 109H496.05518879164515L508.05518879164515 128L496.05518879164515 147H393.7344948219186Q387.7344948219186 147 387.7344948219186 141V115Q387.7344948219186 109 393.7344948219186 109Z"></path><text x="442.89484180678187" y="125" text-anchor="middle" class="pt1">35% next level</text><text x="442.89484180678187" y="140" text-anchor="middle" class="pt2">$80 each</text></g><g class="pill" data-x="707.2738521529579" data-y="128"><path d="M639.0013950301552 109H769.5463092757607L781.5463092757607 128L769.5463092757607 147H639.0013950301552Q633.0013950301552 147 633.0013950301552 141V115Q633.0013950301552 109 639.0013950301552 109Z"></path><text x="702.2738521529579" y="125" text-anchor="middle" class="pt1">25% of those</text><text x="702.2738521529579" y="140" text-anchor="middle" class="pt2">year-round, $1,000/yr</text></g><text x="16" y="122" class="big">60</text><text x="16" y="150" class="bl">new adult beginners</text><text x="16" y="172" class="bs">in one year</text><line x1="16" x2="60" y1="190" y2="190" stroke="var(--line)"></line><text x="16" y="222" class="bm">$3,540</text><text x="16" y="244" class="bs">from their first program</text><text x="560" y="213.84592558726288" text-anchor="middle" class="dl">21 move to the next level</text><text x="560" y="237.84592558726288" text-anchor="middle" class="usd" style="fill:var(--ltn)">$1,680</text><text x="828" y="188" text-anchor="middle" class="dl">5 move to year-round</text><text x="828" y="212" text-anchor="middle" class="usd" style="fill:var(--yr)">$5,000</text></svg></div>
+    <div class="ctl">
+      <div class="cg"><div class="ck">YOUR NEW PLAYERS</div>
+        <label class="box s"><input id="n" type="text" value="60" min="0" max="5000" step="1" inputmode="numeric" aria-label="New players in a year"></label><span>a year at</span><label class="box"><b>$</b><input id="p0" type="text" value="59" min="0" step="1" inputmode="decimal" aria-label="Price of the first program"></label><span>first program</span></div>
+      <div class="cg"><div class="ck">NEXT LEVEL</div>
+        <label class="box s"><input id="a" type="text" value="35" min="0" max="100" inputmode="decimal" aria-label="Percent who take the next level"><i>%</i></label><span>at</span><label class="box"><b>$</b><input id="pb" type="text" value="80" min="0" step="1" inputmode="decimal" aria-label="Next level price"></label></div>
+      <div class="cg"><div class="ck">YEAR-ROUND</div>
+        <label class="box s"><input id="c" type="text" value="25" min="0" max="100" inputmode="decimal" aria-label="Percent of next-level players who go year-round"><i>%</i></label><span>of those at</span><label class="box w"><b>$</b><input id="pd" type="text" value="1,000" min="0" step="1" inputmode="decimal" aria-label="Year-round fee per year"><i>/yr</i></label></div>
+    </div>
+    </div>
+    <aside class="card">
+      <div class="k">FIRST-YEAR VALUE</div>
+      <div class="tot" id="tot">$10,220<em>+</em></div>
+      <div class="n" id="totN">from 60 new players in one year</div>
+      <hr>
+      <div class="k">ONE NEW PLAYER IS WORTH</div>
+      <div class="one"><b id="per">$175</b><span>on average, vs. <strong id="p0s">$59</strong> for their first program</span></div>
+      <div class="plus">
+        <div class="k">NOT IN THE TOTAL</div>
+        <ul><li>Session Programming</li><li>Private Lessons</li><li>Court Time</li><li>Referrals to Friends and Family</li><li>Events</li><li>Donations</li><li>Tournaments</li><li>Stringing and Pro Shop</li></ul>
+      </div>
+    </aside>
+  </div>
+
+  <section class="pay">
+    <div class="pq"><div class="k">DOES IT PAY FOR ITSELF?</div><label>Enter your yearly SignUpEngine cost <span class="box"><b>$</b><input id="cost" type="text" min="0" step="100" inputmode="decimal"></span></label></div>
+    <div class="pa" id="payA"></div>
+  </section>
+  <div class="foot"><span>Sample rates; use your own. All figures are revenue, before costs.</span><button id="reset" type="button">Reset numbers</button></div>
+</div>
+<script>
+{
+const DEF={n:60,p0:59,a:35,pb:80,c:25,pd:1000};
+const KEY='sue-one-player-v5';
+const $=id=>document.getElementById(id);
+const usd=x=>'$'+Math.round(x).toLocaleString('en-US');
+const fmt=x=>Math.round(x).toLocaleString('en-US');
+const cnt=x=>{const r=Math.round(x*10)/10;return Number.isInteger(r)?fmt(r):r.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});};
+let st={...DEF};try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...DEF,...s};}catch(e){}
+['n','p0','a','pb','c','pd'].forEach(k=>$(k).value=st[k]);
+const num=t=>parseFloat(String(t).replace(/[^0-9.\-]/g,''));
+const val=k=>{const v=num($(k).value);return isFinite(v)&&v>=0?v:0;};
+// show thousands separators in the boxes once a value is entered
+const pretty=el=>{if(el.value.trim()==='')return;const v=num(el.value);if(isFinite(v))el.value=v.toLocaleString('en-US',{maximumFractionDigits:2});};
+
+function rng(seed){let s=seed;return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};}
+function pick(n,m,seed){const r=rng(seed),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,m);}
+function spiral(n,cx,cy,C){const p=[];for(let k=0;k<n;k++){const r=n===1?0:C*Math.sqrt(k+0.5),t=k*2.39996;p.push([cx+r*Math.cos(t),cy+r*Math.sin(t)]);}return p;}
+function parts(x){const k=Math.ceil(x-1e-9);return{k:Math.max(0,k),frac:k>0?x-(k-1):1};}
+function dots(pts,R,cls,frac){return pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${R.toFixed(2)}" class="${cls(i)}"${frac<1&&i===pts.length-1?` fill-opacity="${Math.max(.15,frac).toFixed(2)}"`:''}/>`).join('');}
+function lines(src,dst,idx,cy,cls){if(!idx.length)return'';const op=Math.max(0.07,Math.min(0.45,1.5/Math.sqrt(idx.length+1))),w=idx.length<30?1.5:0.8;
+  const so=[...idx].sort((p,q)=>src[p][1]-src[q][1]),dO=[...Array(idx.length).keys()].sort((p,q)=>dst[p][1]-dst[q][1]);
+  return so.map((si,j)=>{const[sx,sy]=src[si],[dx,dy]=dst[dO[j]];return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${((sx+dx)/2).toFixed(1)} ${(cy+((sy+dy)/2-cy)*0.25).toFixed(1)} ${dx.toFixed(1)} ${dy.toFixed(1)}" fill="none" class="${cls}" stroke-width="${w}" stroke-opacity="${op.toFixed(3)}"/>`;}).join('');}
+const dlab=(x,y,t,money,color)=>`<text x="${x}" y="${y}" text-anchor="middle" class="dl">${t}</text><text x="${x}" y="${y+24}" text-anchor="middle" class="usd" style="fill:${color}">${money}</text>`;
+const chev=x=>`<path d="M${x-6} 22L${x+4} 30L${x-6} 38" fill="none" stroke="#7A8BA6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+const pill=(x,y,t1,t2)=>`<g class="pill" data-x="${x}" data-y="${y}"><path/><text x="${x-5}" y="${y-3}" text-anchor="middle" class="pt1">${t1}</text><text x="${x-5}" y="${y+12}" text-anchor="middle" class="pt2">${t2}</text></g>`;
+
+function update(){
+  const n=Math.min(5000,Math.round(val('n')));
+  const p0=val('p0'), a=Math.min(100,val('a'))/100, pb=val('pb'), c=Math.min(100,val('c'))/100, pd=val('pd');
+  try{localStorage.setItem(KEY,JSON.stringify({n,p0,a:a*100,pb,c:c*100,pd}));}catch(e){}
+  // revenue for each group, rounded to whole dollars so the parts add up to the total
+  // whole people, rounded down so the page never overstates; each group's dollars come from those whole people
+  const x1=Math.floor(n*a+1e-9), x2=Math.floor(x1*c+1e-9);
+  const v0=Math.round(n*p0), v1=Math.round(x1*pb), v2=Math.round(x2*pd), year=v0+v1+v2;
+  // one player on average = first-program price + share who take the next level × that price + share who go year-round × the yearly fee
+  const one=p0+a*pb+a*c*pd;
+  const svg=$('viz');
+  if(svg.parentElement.clientWidth<560){
+    // phones: the same flow, top to bottom, with each group's label beside it
+    const C=Math.max(1.3,Math.min(10,66/Math.sqrt(n+0.5))), R=Math.max(1.1,Math.min(5,C*0.5)), X=112, LX=206;
+    const rS=C*Math.sqrt(Math.max(n,1)), r1=C*Math.sqrt(Math.max(x1,1)), r2=C*Math.sqrt(Math.max(x2,1));
+    const y0=18+Math.max(rS,62), t1=y0+Math.max(rS,62)+30, y1=t1+30+Math.max(r1,44), t2=y1+Math.max(r1,44)+30, y2=t2+30+Math.max(r2,40), H=y2+Math.max(r2,40)+16;
+    const s=spiral(n,X,y0,C), d1=spiral(x1,X,y1,C), d2=spiral(x2,X,y2,C);
+    const i1=pick(n,x1,7), on1=new Set(i1), i2=pick(x1,x2,11), on2=new Set(i2);
+    const vl=(src,dst,idx,cls)=>{if(!idx.length)return'';const op=Math.max(0.07,Math.min(0.45,1.5/Math.sqrt(idx.length+1))),w=idx.length<30?1.3:0.7;
+      const so=[...idx].sort((p,q)=>src[p][0]-src[q][0]),dO=[...Array(idx.length).keys()].sort((p,q)=>dst[p][0]-dst[q][0]);
+      return so.map((si,j)=>{const[sx,sy]=src[si],[dx,dy]=dst[dO[j]];return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${(X+((sx+dx)/2-X)*0.25).toFixed(1)} ${((sy+dy)/2).toFixed(1)} ${dx.toFixed(1)} ${dy.toFixed(1)}" fill="none" class="${cls}" stroke-width="${w}" stroke-opacity="${op.toFixed(3)}"/>`;}).join('');};
+    const side=(y,big,l1,money,l2,color)=>`<text x="${LX}" y="${y-12}" class="vd" style="fill:${color}">${big}</text><text x="${LX}" y="${y+8}" class="vl">${l1}</text><text x="${LX}" y="${y+32}" class="vu" style="fill:${l2?'var(--ink)':color}">${money}</text>${l2?`<text x="${LX}" y="${y+49}" class="vs">${l2}</text>`:''}`;
+    const vpill=(y,t1x,t2x)=>`<g class="pill" data-x="${X}" data-y="${y}"><path/><text x="${X}" y="${y-3}" text-anchor="middle" class="pt1">${t1x}</text><text x="${X}" y="${y+11}" text-anchor="middle" class="pt2">${t2x}</text></g>`;
+    svg.setAttribute('viewBox',`0 0 360 ${Math.ceil(H)}`);
+    svg.innerHTML=vl(s,d1,i1,'l-ltn')+vl(d1,d2,i2,'l-yr')
+      +dots(s,R,i=>on1.has(i)?'d-ltn':'d-ltnP',1)+dots(d1,R,i=>on2.has(i)&&x2<x1?'d-yr':'d-ltn',1)+dots(d2,R,()=>'d-yr',1)
+      +vpill(t1,`${Math.round(a*100)}% next level`,`${usd(pb)} each`)+vpill(t2,`${Math.round(c*100)}% of those`,`year-round, ${usd(pd)}/yr`)
+      +side(y0-10,cnt(n),'new adult beginners',usd(v0),'from their first program','var(--ltn)')
+      +side(y1,cnt(x1),'move to the next level',usd(v1),'','var(--ltn)')
+      +side(y2,cnt(x2),'move to year-round',usd(v2),'','var(--yr)');
+    svg.querySelectorAll('.pill').forEach(g=>{const w=Math.max(...[...g.querySelectorAll('text')].map(t=>t.getComputedTextLength()))+24,xc=+g.dataset.x,x0=xc-w/2,xe=xc+w/2,y=+g.dataset.y;
+      g.querySelector('path').setAttribute('d',`M${x0+6} ${y-17}H${xe-6}Q${xe} ${y-17} ${xe} ${y-11}V${y+11}Q${xe} ${y+17} ${xe-6} ${y+17}H${xc+7}L${xc} ${y+24}L${xc-7} ${y+17}H${x0+6}Q${x0} ${y+17} ${x0} ${y+11}V${y-11}Q${x0} ${y-17} ${x0+6} ${y-17}Z`);});
+  } else {
+  svg.setAttribute('viewBox','0 0 930 300');
+  const P1={k:x1,frac:1}, P2={k:x2,frac:1}, C=Math.max(1.4,Math.min(13,88/Math.sqrt(n+0.5))), R=Math.max(1.15,Math.min(6.5,C*0.5)), CY=128;
+  const SX=300, X1=560, X2=828;
+  const s=spiral(n,SX,CY,C), d1=spiral(P1.k,X1,CY,C), d2=spiral(P2.k,X2,CY,C);
+  const i1=pick(n,P1.k,7), on1=new Set(i1), i2=pick(P1.k,P2.k,11), on2=new Set(i2);
+  const rS=C*Math.sqrt(Math.max(n,1)), r1=C*Math.sqrt(Math.max(P1.k,1)), r2=C*Math.sqrt(Math.max(P2.k,1));
+  svg.innerHTML=
+     lines(s,d1,i1,CY,'l-ltn')+lines(d1,d2,i2,CY,'l-yr')
+    +dots(s,R,i=>on1.has(i)?'d-ltn':'d-ltnP',1)+dots(d1,R,i=>on2.has(i)&&P2.k<P1.k?'d-yr':'d-ltn',P1.frac)+dots(d2,R,()=>'d-yr',P2.frac)
+    +pill(((SX+rS)+(X1-r1))/2,CY,`${Math.round(a*100)}% next level`,`${usd(pb)} each`)+pill(((X1+r1)+(X2-r2))/2,CY,`${Math.round(c*100)}% of those`,`year-round, ${usd(pd)}/yr`)
+    +`<text x="16" y="${CY-6}" class="big">${cnt(n)}</text><text x="16" y="${CY+22}" class="bl">new adult beginners</text><text x="16" y="${CY+44}" class="bs">in one year</text>`
+    +`<line x1="16" x2="60" y1="${CY+62}" y2="${CY+62}" stroke="var(--line)"/><text x="16" y="${CY+94}" class="bm">${usd(v0)}</text><text x="16" y="${CY+116}" class="bs">from their first program</text>`
+    +dlab(X1,Math.max(CY+r1+34,CY+60),`${cnt(x1)} move to the next level`,usd(v1),'var(--ltn)')+dlab(X2,Math.max(CY+r2+34,CY+60),`${cnt(x2)} move to year-round`,usd(v2),'var(--yr)');
+  svg.querySelectorAll('.pill').forEach(g=>{const w=Math.max(...[...g.querySelectorAll('text')].map(t=>t.getComputedTextLength()))+30,x0=+g.dataset.x-w/2,y=+g.dataset.y,x1=x0+w;g.querySelector('path').setAttribute('d',`M${x0+6} ${y-19}H${x1-12}L${x1} ${y}L${x1-12} ${y+19}H${x0+6}Q${x0} ${y+19} ${x0} ${y+13}V${y-13}Q${x0} ${y-19} ${x0+6} ${y-19}Z`);});
+  }
+  $('tot').innerHTML=`${usd(year)}<em>+</em>`;
+  $('totN').textContent=`from ${fmt(n)} new players in one year`;
+  $('per').textContent=usd(one); $('p0s').textContent=usd(p0);
+  const cost=val('cost');
+  const pa=$('payA'), wasEmpty=pa.dataset.empty!=='0';
+  if(!cost){pa.innerHTML='';pa.dataset.empty='1';pa.classList.remove('reveal');}
+  else if(!(one>0)){pa.innerHTML='<div class="pc">Enter a price above to see.</div>';pa.dataset.empty='1';}
+  else{const need=Math.ceil(cost/one), show=Math.min(n,300);
+    const dotsHtml=n?'<div class="pdots" aria-hidden="true">'+Array.from({length:show},(_,i)=>`<i class="${i<need?'on':''}"></i>`).join('')+'</div>':'';
+    const note=!n?'in first-year revenue.':need<=n?`in first-year revenue, out of the ${fmt(n)} you bring in.`:`in first-year revenue. That's more than the ${fmt(n)} you bring in.`;
+    pa.innerHTML=`<div class="pn"><b>${fmt(need)}</b>new ${need===1?'player covers':'players cover'} it</div><div class="pc">${note}</div>${dotsHtml}`;
+    if(wasEmpty){pa.classList.remove('reveal');void pa.offsetWidth;pa.classList.add('reveal');} pa.dataset.empty='0';}
+}
+const fields=[...document.querySelectorAll('.ctl input,#cost')];
+fields.forEach(el=>{el.addEventListener('input',()=>{el.value=el.value.replace(/[^0-9.,]/g,'');if(el.value!==''){const v=num(el.value),mx=el.getAttribute('max'),hi=mx!==null?+mx:Infinity,cl=Math.min(hi,Math.max(0,v));if(isFinite(v)&&cl!==v)el.value=cl;}update();});el.addEventListener('blur',()=>pretty(el));pretty(el);});
+$('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY);}catch(e){}Object.entries(DEF).forEach(([k,v])=>{$(k).value=v;pretty($(k));});$('cost').value='';update();});
+// redraw when the layout crosses the phone breakpoint
+let wasNarrow=null;if(window.ResizeObserver)new ResizeObserver(()=>{const nar=$('viz').parentElement.clientWidth<560;if(nar!==wasNarrow){wasNarrow=nar;update();}}).observe($('viz').parentElement);
+update();
+}
+</script>
+</body>
+</html>

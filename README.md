@@ -64,3 +64,4 @@ this device" saves the key so that client's other reports open without asking ag
 - `defiant-requiem/`: Defiant Requiem
 - `stand-for-the-silent/`: Stand for the Silent
 - `eurobronze/`: EuroBronze
+- `signupengine/`: SignUpEngine (our own tools)
