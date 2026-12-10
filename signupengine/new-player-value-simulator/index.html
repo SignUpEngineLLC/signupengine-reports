@@ -136,7 +136,7 @@ const KEY='sue-one-player-v5';
 const $=id=>document.getElementById(id);
 const usd=x=>'$'+Math.round(x).toLocaleString('en-US');
 const fmt=x=>Math.round(x).toLocaleString('en-US');
-const cnt=x=>{const r=Math.round(x*10)/10;return Number.isInteger(r)?fmt(r):r.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});};
+const cnt=x=>{const r=Math.round(x*100)/100;return Number.isInteger(r)?fmt(r):r.toLocaleString('en-US',{maximumFractionDigits:2});};
 let st={...DEF};try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st={...DEF,...s};}catch(e){}
 ['n','p0','a','pb','c','pd'].forEach(k=>$(k).value=st[k]);
 const num=t=>parseFloat(String(t).replace(/[^0-9.\-]/g,''));
@@ -161,8 +161,8 @@ function update(){
   const p0=val('p0'), a=Math.min(100,val('a'))/100, pb=val('pb'), c=Math.min(100,val('c'))/100, pd=val('pd');
   try{localStorage.setItem(KEY,JSON.stringify({n,p0,a:a*100,pb,c:c*100,pd}));}catch(e){}
   // revenue for each group, rounded to whole dollars so the parts add up to the total
-  // whole people, rounded down so the page never overstates; each group's dollars come from those whole people
-  const x1=Math.floor(n*a+1e-9), x2=Math.floor(x1*c+1e-9);
+  // average number of people in each group (can be fractional), so the total, the per-player value and the payback all agree
+  const x1=n*a, x2=x1*c, k1=parts(x1).k, k2=parts(x2).k;
   const v0=Math.round(n*p0), v1=Math.round(x1*pb), v2=Math.round(x2*pd), year=v0+v1+v2;
   // one player on average = first-program price + share who take the next level × that price + share who go year-round × the yearly fee
   const one=p0+a*pb+a*c*pd;
@@ -170,10 +170,10 @@ function update(){
   if(svg.parentElement.clientWidth<560){
     // phones: the same flow, top to bottom, with each group's label beside it
     const C=Math.max(1.3,Math.min(10,66/Math.sqrt(n+0.5))), R=Math.max(1.1,Math.min(5,C*0.5)), X=112, LX=206;
-    const rS=C*Math.sqrt(Math.max(n,1)), r1=C*Math.sqrt(Math.max(x1,1)), r2=C*Math.sqrt(Math.max(x2,1));
+    const rS=C*Math.sqrt(Math.max(n,1)), r1=C*Math.sqrt(Math.max(k1,1)), r2=C*Math.sqrt(Math.max(k2,1));
     const y0=18+Math.max(rS,62), t1=y0+Math.max(rS,62)+30, y1=t1+30+Math.max(r1,44), t2=y1+Math.max(r1,44)+30, y2=t2+30+Math.max(r2,40), H=y2+Math.max(r2,40)+16;
-    const s=spiral(n,X,y0,C), d1=spiral(x1,X,y1,C), d2=spiral(x2,X,y2,C);
-    const i1=pick(n,x1,7), on1=new Set(i1), i2=pick(x1,x2,11), on2=new Set(i2);
+    const s=spiral(n,X,y0,C), d1=spiral(k1,X,y1,C), d2=spiral(k2,X,y2,C);
+    const i1=pick(n,k1,7), on1=new Set(i1), i2=pick(k1,k2,11), on2=new Set(i2);
     const vl=(src,dst,idx,cls)=>{if(!idx.length)return'';const op=Math.max(0.07,Math.min(0.45,1.5/Math.sqrt(idx.length+1))),w=idx.length<30?1.3:0.7;
       const so=[...idx].sort((p,q)=>src[p][0]-src[q][0]),dO=[...Array(idx.length).keys()].sort((p,q)=>dst[p][0]-dst[q][0]);
       return so.map((si,j)=>{const[sx,sy]=src[si],[dx,dy]=dst[dO[j]];return `<path d="M${sx.toFixed(1)} ${sy.toFixed(1)}Q${(X+((sx+dx)/2-X)*0.25).toFixed(1)} ${((sy+dy)/2).toFixed(1)} ${dx.toFixed(1)} ${dy.toFixed(1)}" fill="none" class="${cls}" stroke-width="${w}" stroke-opacity="${op.toFixed(3)}"/>`;}).join('');};
@@ -181,7 +181,7 @@ function update(){
     const vpill=(y,t1x,t2x)=>`<g class="pill" data-x="${X}" data-y="${y}"><path/><text x="${X}" y="${y-3}" text-anchor="middle" class="pt1">${t1x}</text><text x="${X}" y="${y+11}" text-anchor="middle" class="pt2">${t2x}</text></g>`;
     svg.setAttribute('viewBox',`0 0 360 ${Math.ceil(H)}`);
     svg.innerHTML=vl(s,d1,i1,'l-ltn')+vl(d1,d2,i2,'l-yr')
-      +dots(s,R,i=>on1.has(i)?'d-ltn':'d-ltnP',1)+dots(d1,R,i=>on2.has(i)&&x2<x1?'d-yr':'d-ltn',1)+dots(d2,R,()=>'d-yr',1)
+      +dots(s,R,i=>on1.has(i)?'d-ltn':'d-ltnP',1)+dots(d1,R,i=>on2.has(i)&&k2<k1?'d-yr':'d-ltn',parts(x1).frac)+dots(d2,R,()=>'d-yr',parts(x2).frac)
       +vpill(t1,`${Math.round(a*100)}% next level`,`${usd(pb)} each`)+vpill(t2,`${Math.round(c*100)}% of those`,`year-round, ${usd(pd)}/yr`)
       +side(y0-10,cnt(n),'new adult beginners',usd(v0),'from their first program','var(--ltn)')
       +side(y1,cnt(x1),'move to the next level',usd(v1),'','var(--ltn)')
@@ -190,7 +190,7 @@ function update(){
       g.querySelector('path').setAttribute('d',`M${x0+6} ${y-17}H${xe-6}Q${xe} ${y-17} ${xe} ${y-11}V${y+11}Q${xe} ${y+17} ${xe-6} ${y+17}H${xc+7}L${xc} ${y+24}L${xc-7} ${y+17}H${x0+6}Q${x0} ${y+17} ${x0} ${y+11}V${y-11}Q${x0} ${y-17} ${x0+6} ${y-17}Z`);});
   } else {
   svg.setAttribute('viewBox','0 0 930 300');
-  const P1={k:x1,frac:1}, P2={k:x2,frac:1}, C=Math.max(1.4,Math.min(13,88/Math.sqrt(n+0.5))), R=Math.max(1.15,Math.min(6.5,C*0.5)), CY=128;
+  const P1=parts(x1), P2=parts(x2), C=Math.max(1.4,Math.min(13,88/Math.sqrt(n+0.5))), R=Math.max(1.15,Math.min(6.5,C*0.5)), CY=128;
   const SX=300, X1=560, X2=828;
   const s=spiral(n,SX,CY,C), d1=spiral(P1.k,X1,CY,C), d2=spiral(P2.k,X2,CY,C);
   const i1=pick(n,P1.k,7), on1=new Set(i1), i2=pick(P1.k,P2.k,11), on2=new Set(i2);
@@ -206,7 +206,7 @@ function update(){
   }
   $('tot').innerHTML=`${usd(year)}<em>+</em>`;
   $('totN').textContent=`from ${fmt(n)} new players in one year`;
-  $('per').textContent=usd(one); $('p0s').textContent=usd(p0);
+  $('per').textContent=Math.abs(one-Math.round(one))<0.005?usd(one):'$'+one.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); $('p0s').textContent=usd(p0);
   const cost=val('cost');
   const pa=$('payA'), wasEmpty=pa.dataset.empty!=='0';
   if(!cost){pa.innerHTML='';pa.dataset.empty='1';pa.classList.remove('reveal');}
