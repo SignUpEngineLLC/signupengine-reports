@@ -162,7 +162,7 @@ function update(){
   try{localStorage.setItem(KEY,JSON.stringify({n,p0,a:a*100,pb,c:c*100,pd}));}catch(e){}
   // revenue for each group, rounded to whole dollars so the parts add up to the total
   // whole people in each group, rounded up (a general overview, so round up when in doubt)
-  const x1=Math.ceil(n*a-1e-9), x2=Math.ceil(x1*c-1e-9), k1=x1, k2=x2;
+  const x1=Math.max(0,Math.ceil(n*a-1e-9)), x2=Math.max(0,Math.ceil(x1*c-1e-9)), k1=x1, k2=x2;
   const v0=Math.round(n*p0), v1=Math.round(x1*pb), v2=Math.round(x2*pd), year=v0+v1+v2;
   // one player on average = first-program price + share who take the next level × that price + share who go year-round × the yearly fee
   // per-player value comes from the total (rounded up), so the card, the total and the payback always agree
