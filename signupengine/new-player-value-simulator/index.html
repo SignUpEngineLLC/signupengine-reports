@@ -161,11 +161,12 @@ function update(){
   const p0=val('p0'), a=Math.min(100,val('a'))/100, pb=val('pb'), c=Math.min(100,val('c'))/100, pd=val('pd');
   try{localStorage.setItem(KEY,JSON.stringify({n,p0,a:a*100,pb,c:c*100,pd}));}catch(e){}
   // revenue for each group, rounded to whole dollars so the parts add up to the total
-  // average number of people in each group (can be fractional), so the total, the per-player value and the payback all agree
-  const x1=n*a, x2=x1*c, k1=parts(x1).k, k2=parts(x2).k;
+  // whole people in each group, rounded up (a general overview, so round up when in doubt)
+  const x1=Math.ceil(n*a-1e-9), x2=Math.ceil(x1*c-1e-9), k1=x1, k2=x2;
   const v0=Math.round(n*p0), v1=Math.round(x1*pb), v2=Math.round(x2*pd), year=v0+v1+v2;
   // one player on average = first-program price + share who take the next level × that price + share who go year-round × the yearly fee
-  const one=p0+a*pb+a*c*pd;
+  // per-player value comes from the total (rounded up), so the card, the total and the payback always agree
+  const one=n>0?Math.ceil(year/n-1e-9):Math.ceil(p0+a*pb+a*c*pd-1e-9);
   const svg=$('viz');
   if(svg.parentElement.clientWidth<560){
     // phones: the same flow, top to bottom, with each group's label beside it
@@ -206,7 +207,7 @@ function update(){
   }
   $('tot').innerHTML=`${usd(year)}<em>+</em>`;
   $('totN').textContent=`from ${fmt(n)} new players in one year`;
-  $('per').textContent=Math.abs(one-Math.round(one))<0.005?usd(one):'$'+one.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); $('p0s').textContent=usd(p0);
+  $('per').textContent=usd(one); $('p0s').textContent=usd(p0);
   const cost=val('cost');
   const pa=$('payA'), wasEmpty=pa.dataset.empty!=='0';
   if(!cost){pa.innerHTML='';pa.dataset.empty='1';pa.classList.remove('reveal');}
