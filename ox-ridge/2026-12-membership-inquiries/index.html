@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ox Ridge Membership Inquiries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Libre+Franklin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one reading column; deep green hero with four headline numbers, then evidence sections (one visual plus a line or two each), ideas, and a methods footer */
+  :root {
+    --paper: #F4F5F1;
+    --raised: #FFFFFF;
+    --ink: #18231D;
+    --ink-soft: #46524B;
+    --muted: #6B766F;
+    --line: #DBE0D9;
+    --green: #1F4033;
+    --green-mid: #4F7A63;
+    --green-soft: #B7CABD;
+    --green-tint: #E6EEE8;
+    --brass: #94733A;
+    --brass-tint: #F3EEE3;
+    --band: #EFE9DC;
+    --display: "Cormorant Garamond", Garamond, "Times New Roman", serif;
+    --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #0F1612; --raised: #16201B; --ink: #E8EEEA; --ink-soft: #C2CCC6; --muted: #8E9A93;
+      --line: #27332D; --green: #86B89C; --green-mid: #5E9478; --green-soft: #2F4A3C; --green-tint: #17271F;
+      --brass: #D2AE6E; --brass-tint: #241F15; --band: #221E16;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #0F1612; --raised: #16201B; --ink: #E8EEEA; --ink-soft: #C2CCC6; --muted: #8E9A93;
+    --line: #27332D; --green: #86B89C; --green-mid: #5E9478; --green-soft: #2F4A3C; --green-tint: #17271F;
+    --brass: #D2AE6E; --brass-tint: #241F15; --band: #221E16;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  @media (min-width: 720px) { .wrap { padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); } }
+  h1, h2 { font-family: var(--display); font-weight: 600; text-wrap: balance; }
+  h2 { font-size: 31px; line-height: 1.12; margin: 0 0 10px; color: var(--ink); letter-spacing: -0.005em; }
+  h3 { font-size: 14.5px; font-weight: 600; margin: 0 0 12px; color: var(--ink); }
+  p { margin: 0 0 12px; color: var(--ink-soft); max-width: 68ch; }
+  p:last-child { margin-bottom: 0; }
+  strong { color: var(--ink); font-weight: 600; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Hero (fixed brand green in both themes) */
+  .hero { background: #1F4033; color: #F1F4F0; padding-block: 34px 30px; }
+  .hero-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 26px; }
+  .mark { font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #FFFFFF; }
+  .mark small { display: block; font-family: var(--sans); font-size: 10.5px; letter-spacing: .24em; font-weight: 500; color: #C9D8CE; margin-top: 2px; }
+  .kicker { font-size: 11.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #D9BE8A; }
+  .hero h1 { font-size: 42px; line-height: 1.05; margin: 0 0 10px; color: #FFFFFF; }
+  .hero .lede { font-size: 16px; color: #CFDDD3; max-width: 62ch; margin: 0 0 26px; }
+  .stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; border-top: 1px solid rgba(255,255,255,0.22); padding-top: 22px; }
+  .stat .v { font-size: 34px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; color: #FFFFFF; }
+  .stat .l { font-size: 13px; color: #BCCFC2; margin-top: 8px; line-height: 1.4; }
+
+  section { padding-block: 42px; border-bottom: 1px solid var(--line); }
+  .section-head { margin-bottom: 22px; }
+  .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: var(--brass); margin-bottom: 8px; }
+  .card { background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 20px 20px 16px; min-width: 0; }
+  .note { font-size: 12.5px; color: var(--muted); margin: 12px 2px 0; line-height: 1.5; max-width: none; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--ink-soft); margin-bottom: 8px; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+  .legend i.avg { height: 0; border-top: 2px dashed var(--brass); border-radius: 0; width: 16px; }
+
+  .chart-scroll { overflow-x: auto; }
+  svg { width: 100%; height: auto; display: block; }
+  @media (max-width: 600px) { .chart-scroll svg { min-width: 640px; } }
+  .s-m { fill: var(--green); }
+  .s-g { fill: var(--green-soft); }
+  .s-band { fill: var(--band); }
+  .s-grid { stroke: var(--line); stroke-width: 1; }
+  .s-axis { stroke: var(--line); stroke-width: 1; }
+  .s-lab { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
+  .s-yr { font-family: var(--sans); font-size: 11.5px; font-weight: 600; fill: var(--ink-soft); letter-spacing: .06em; }
+  .s-val { font-family: var(--sans); font-size: 12.5px; font-weight: 600; fill: var(--ink); paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
+  .s-avg { stroke: var(--brass); stroke-width: 2; stroke-dasharray: 5 4; }
+  .s-avg-lab { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--brass); }
+  .s-band-lab { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .08em; fill: var(--brass); }
+  .s-band-sub { font-family: var(--sans); font-size: 11.5px; fill: var(--ink-soft); }
+  .s-brk { fill: none; stroke: var(--brass); stroke-width: 1.2; }
+  .s-s { fill: var(--brass); }
+  .s-sval { font-family: var(--sans); font-size: 11px; fill: var(--ink-soft); }
+  .s-panel { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .1em; fill: var(--muted); }
+  .s-avg-sub { font-family: var(--sans); font-size: 12px; fill: var(--ink-soft); }
+  .s-mark { stroke: var(--ink-soft); stroke-width: 1.2; stroke-dasharray: 2 3; }
+  .s-note { font-family: var(--sans); font-size: 11.5px; fill: var(--ink-soft); }
+
+  /* Ad comparison table */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; min-width: 460px; }
+  th, td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; color: var(--ink-soft); }
+  thead th { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); vertical-align: bottom; }
+  thead th span { display: block; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 12px; }
+  tbody td { color: var(--ink); }
+  tr.key td { font-weight: 700; background: var(--green-tint); }
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* Horizontal bars */
+  .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .hb { display: grid; gap: 11px; }
+  .hb-row { display: grid; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); align-items: center; gap: 12px; }
+  .hb-label { font-size: 14px; color: var(--ink-soft); text-align: right; line-height: 1.3; }
+  .hb-track { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .hb-fill { display: block; height: 20px; border-radius: 2px; flex: none; background: var(--green-mid); max-width: calc(100% - 6.5em); }
+  .hb-fill.top { background: var(--green); }
+  .hb-val { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .hb-val small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
+
+  /* Stacked share bar */
+  .share { display: flex; height: 38px; border-radius: 3px; overflow: hidden; gap: 2px; }
+  .seg { display: flex; align-items: center; justify-content: center; min-width: 0; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; }
+  .c1 { background: var(--green); color: var(--paper); }
+  .c2 { background: var(--green-mid); color: #FFFFFF; }
+  .c3 { background: var(--brass); color: #FFFFFF; }
+  .c4 { background: var(--green-soft); color: var(--ink); }
+  .c5 { background: var(--line); color: var(--ink-soft); }
+  .share-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px; font-size: 13px; color: var(--ink-soft); }
+  .share-key span { display: inline-flex; align-items: center; gap: 7px; }
+  .share-key i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+  .fact { background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 16px; min-width: 0; }
+  .fact .v { font-size: 30px; font-weight: 600; line-height: 1.1; color: var(--green); font-variant-numeric: tabular-nums; }
+  .fact .d { font-size: 13px; color: var(--ink-soft); margin-top: 6px; line-height: 1.45; }
+
+  .ideas { list-style: none; margin: 0; padding: 0; }
+  .ideas li { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 28px; padding-block: 16px; border-top: 1px solid var(--line); }
+  .ideas li:first-child { border-top: none; padding-top: 0; }
+  .ideas h4 { font-family: var(--sans); font-size: 15px; font-weight: 600; margin: 0; line-height: 1.4; color: var(--ink); }
+  .ideas p { margin: 0; font-size: 15px; }
+
+  footer { background: var(--green-tint); padding-block: 34px 40px; }
+  footer h3 { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+  footer ul { margin: 0; padding-left: 18px; }
+  footer li { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 6px; }
+  footer .meta { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
+    .two-col { grid-template-columns: minmax(0, 1fr); }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .ideas li { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  }
+  @media (max-width: 560px) {
+    .hero h1 { font-size: 32px; }
+    .stat .v { font-size: 28px; }
+    h2 { font-size: 26px; }
+    section { padding-block: 32px; }
+    .hb-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .hb-label { text-align: left; }
+    .seg { font-size: 11.5px; }
+  }
+  /* No one-word last lines */
+  p, li, h3, h4, td, th, .d, .l, .note, .hb-label { text-wrap: pretty; }
+  td, thead th { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="mark">Ox Ridge<small>Riding &amp; Racquet Club</small></div>
+      <div class="kicker">Membership campaign report</div>
+    </div>
+    <h1>Membership inquiries, August 2025 to December 2026</h1>
+    <p class="lede">Who reached out through the membership landing page and Get in Touch form, what they asked about, and how ad spend turned into inquiries.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="v">193</div><div class="l">people inquired, after removing tests and duplicates</div></div>
+      <div class="stat"><div class="v">$8,616</div><div class="l">spent on Meta membership ads since July 10, 2025</div></div>
+      <div class="stat"><div class="v">$43</div><div class="l">in ad spend per inquiry, August 2025 to December 14, 2026</div></div>
+      <div class="stat"><div class="v">23</div><div class="l">inquiries in September 2026, the campaign's best month</div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Inquiry flow and ad spend</div>
+      <h2>Since August, the campaign has run at its strongest pace, and December is off to a fast start</h2>
+      <p>Over the summer we rebuilt the ads, landing page and form around the whole club, and in August membership spend returned to its full level. Since then, the campaign has averaged <strong>14.5</strong> inquiries a month, its best pace so far, at about <strong>$39</strong> in ad spend each. December 1 to 14 brought 11 inquiries, compared with 4 in the same two weeks last year. November was the one slower month, with 7 inquiries compared with 14 in November 2025.</p>
+      <p>In the spring, most of the membership budget was moved to summer camp ads, and membership spend dropped to $228 in March, down from about $600 a month over the winter. From March through July, inquiries were lower, at about <strong>$59</strong> in ad spend each.</p>
+    </div>
+    <div class="card">
+      <div class="legend">
+        <span><i style="background:var(--green)"></i>Membership landing page</span>
+        <span><i style="background:var(--green-soft)"></i>Get in Touch form</span>
+        <span><i style="background:var(--brass)"></i>Membership ad spend</span>
+        <span><i class="avg"></i>Monthly average for the period</span>
+      </div>
+      <div class="chart-scroll"><svg viewBox="0 0 820 464" role="img" aria-label="New inquiries and membership ad spend per month, August 2025 to December 14, 2026">
+<rect class="s-band" x="356.2" y="14" width="225.9" height="362.0"/>
+<text class="s-band-lab" x="469.2" y="28" text-anchor="middle">MARCH TO JULY 2026</text>
+<text class="s-band-sub" x="469.2" y="42" text-anchor="middle">Summer camp ads also ran March to May</text>
+<text class="s-panel" x="40" y="28">NEW INQUIRIES</text>
+<line class="s-grid" x1="40" x2="808" y1="248.0" y2="248.0"/>
+<text class="s-lab" x="32" y="252.0" text-anchor="end">0</text>
+<line class="s-grid" x1="40" x2="808" y1="208.0" y2="208.0"/>
+<text class="s-lab" x="32" y="212.0" text-anchor="end">5</text>
+<line class="s-grid" x1="40" x2="808" y1="168.0" y2="168.0"/>
+<text class="s-lab" x="32" y="172.0" text-anchor="end">10</text>
+<line class="s-grid" x1="40" x2="808" y1="128.0" y2="128.0"/>
+<text class="s-lab" x="32" y="132.0" text-anchor="end">15</text>
+<line class="s-grid" x1="40" x2="808" y1="88.0" y2="88.0"/>
+<text class="s-lab" x="32" y="92.0" text-anchor="end">20</text>
+<line class="s-grid" x1="40" x2="808" y1="48.0" y2="48.0"/>
+<text class="s-lab" x="32" y="52.0" text-anchor="end">25</text>
+<text class="s-panel" x="40" y="280">MEMBERSHIP AD SPEND</text>
+<line class="s-grid" x1="40" x2="808" y1="372.0" y2="372.0"/>
+<rect class="s-m" x="49.5" y="184.0" width="26.2" height="64.0"/>
+<rect class="s-g" x="49.5" y="136.0" width="26.2" height="48.0"/>
+<text class="s-val" x="62.6" y="130.0" text-anchor="middle">14</text>
+<rect class="s-s" x="49.5" y="335.6" width="26.2" height="36.4"/>
+<text class="s-sval" x="62.6" y="330.6" text-anchor="middle">$318</text>
+<text class="s-lab" x="62.6" y="390" text-anchor="middle">Aug</text>
+<rect class="s-m" x="94.7" y="136.0" width="26.2" height="112.0"/>
+<rect class="s-g" x="94.7" y="104.0" width="26.2" height="32.0"/>
+<text class="s-val" x="107.8" y="98.0" text-anchor="middle">18</text>
+<rect class="s-s" x="94.7" y="313.5" width="26.2" height="58.5"/>
+<text class="s-sval" x="107.8" y="308.5" text-anchor="middle">$512</text>
+<text class="s-lab" x="107.8" y="390" text-anchor="middle">Sep</text>
+<rect class="s-m" x="139.8" y="152.0" width="26.2" height="96.0"/>
+<rect class="s-g" x="139.8" y="112.0" width="26.2" height="40.0"/>
+<text class="s-val" x="152.9" y="106.0" text-anchor="middle">17</text>
+<rect class="s-s" x="139.8" y="305.1" width="26.2" height="66.9"/>
+<text class="s-sval" x="152.9" y="300.1" text-anchor="middle">$585</text>
+<text class="s-lab" x="152.9" y="390" text-anchor="middle">Oct</text>
+<rect class="s-m" x="185.0" y="152.0" width="26.2" height="96.0"/>
+<rect class="s-g" x="185.0" y="136.0" width="26.2" height="16.0"/>
+<text class="s-val" x="198.1" y="130.0" text-anchor="middle">14</text>
+<rect class="s-s" x="185.0" y="306.8" width="26.2" height="65.2"/>
+<text class="s-sval" x="198.1" y="301.8" text-anchor="middle">$570</text>
+<text class="s-lab" x="198.1" y="390" text-anchor="middle">Nov</text>
+<rect class="s-m" x="230.2" y="200.0" width="26.2" height="48.0"/>
+<rect class="s-g" x="230.2" y="168.0" width="26.2" height="32.0"/>
+<text class="s-val" x="243.3" y="162.0" text-anchor="middle">10</text>
+<rect class="s-s" x="230.2" y="301.8" width="26.2" height="70.2"/>
+<text class="s-sval" x="243.3" y="296.8" text-anchor="middle">$614</text>
+<text class="s-lab" x="243.3" y="390" text-anchor="middle">Dec</text>
+<rect class="s-m" x="275.4" y="160.0" width="26.2" height="88.0"/>
+<rect class="s-g" x="275.4" y="144.0" width="26.2" height="16.0"/>
+<text class="s-val" x="288.5" y="138.0" text-anchor="middle">13</text>
+<rect class="s-s" x="275.4" y="301.6" width="26.2" height="70.4"/>
+<text class="s-sval" x="288.5" y="296.6" text-anchor="middle">$616</text>
+<text class="s-lab" x="288.5" y="390" text-anchor="middle">Jan</text>
+<rect class="s-m" x="320.5" y="200.0" width="26.2" height="48.0"/>
+<rect class="s-g" x="320.5" y="184.0" width="26.2" height="16.0"/>
+<text class="s-val" x="333.6" y="178.0" text-anchor="middle">8</text>
+<rect class="s-s" x="320.5" y="308.4" width="26.2" height="63.6"/>
+<text class="s-sval" x="333.6" y="303.4" text-anchor="middle">$556</text>
+<text class="s-lab" x="333.6" y="390" text-anchor="middle">Feb</text>
+<text class="s-val" x="378.8" y="242.0" text-anchor="middle">0</text>
+<rect class="s-s" x="365.7" y="345.9" width="26.2" height="26.1"/>
+<text class="s-sval" x="378.8" y="340.9" text-anchor="middle">$228</text>
+<text class="s-lab" x="378.8" y="390" text-anchor="middle">Mar</text>
+<rect class="s-m" x="410.9" y="168.0" width="26.2" height="80.0"/>
+<rect class="s-g" x="410.9" y="160.0" width="26.2" height="8.0"/>
+<text class="s-val" x="424.0" y="154.0" text-anchor="middle">11</text>
+<rect class="s-s" x="410.9" y="346.3" width="26.2" height="25.7"/>
+<text class="s-sval" x="424.0" y="341.3" text-anchor="middle">$225</text>
+<text class="s-lab" x="424.0" y="390" text-anchor="middle">Apr</text>
+<rect class="s-m" x="456.1" y="208.0" width="26.2" height="40.0"/>
+<text class="s-val" x="469.2" y="202.0" text-anchor="middle">5</text>
+<rect class="s-s" x="456.1" y="323.3" width="26.2" height="48.7"/>
+<text class="s-sval" x="469.2" y="318.3" text-anchor="middle">$426</text>
+<text class="s-lab" x="469.2" y="390" text-anchor="middle">May</text>
+<rect class="s-m" x="501.3" y="208.0" width="26.2" height="40.0"/>
+<text class="s-val" x="514.4" y="202.0" text-anchor="middle">5</text>
+<rect class="s-s" x="501.3" y="318.8" width="26.2" height="53.2"/>
+<text class="s-sval" x="514.4" y="313.8" text-anchor="middle">$465</text>
+<text class="s-lab" x="514.4" y="390" text-anchor="middle">Jun</text>
+<rect class="s-m" x="546.4" y="184.0" width="26.2" height="64.0"/>
+<rect class="s-g" x="546.4" y="176.0" width="26.2" height="8.0"/>
+<text class="s-val" x="559.5" y="170.0" text-anchor="middle">9</text>
+<rect class="s-s" x="546.4" y="322.7" width="26.2" height="49.3"/>
+<text class="s-sval" x="559.5" y="317.7" text-anchor="middle">$431</text>
+<text class="s-lab" x="559.5" y="390" text-anchor="middle">Jul</text>
+<rect class="s-m" x="591.6" y="184.0" width="26.2" height="64.0"/>
+<rect class="s-g" x="591.6" y="168.0" width="26.2" height="16.0"/>
+<text class="s-val" x="604.7" y="162.0" text-anchor="middle">10</text>
+<rect class="s-s" x="591.6" y="303.4" width="26.2" height="68.6"/>
+<text class="s-sval" x="604.7" y="298.4" text-anchor="middle">$600</text>
+<text class="s-lab" x="604.7" y="390" text-anchor="middle">Aug</text>
+<rect class="s-m" x="636.8" y="88.0" width="26.2" height="160.0"/>
+<rect class="s-g" x="636.8" y="64.0" width="26.2" height="24.0"/>
+<text class="s-val" x="649.9" y="58.0" text-anchor="middle">23</text>
+<rect class="s-s" x="636.8" y="301.8" width="26.2" height="70.2"/>
+<text class="s-sval" x="649.9" y="296.8" text-anchor="middle">$614</text>
+<text class="s-lab" x="649.9" y="390" text-anchor="middle">Sep</text>
+<rect class="s-m" x="682.0" y="120.0" width="26.2" height="128.0"/>
+<rect class="s-g" x="682.0" y="104.0" width="26.2" height="16.0"/>
+<text class="s-val" x="695.1" y="98.0" text-anchor="middle">18</text>
+<rect class="s-s" x="682.0" y="301.5" width="26.2" height="70.5"/>
+<text class="s-sval" x="695.1" y="296.5" text-anchor="middle">$617</text>
+<text class="s-lab" x="695.1" y="390" text-anchor="middle">Oct</text>
+<rect class="s-m" x="727.1" y="192.0" width="26.2" height="56.0"/>
+<text class="s-val" x="740.2" y="186.0" text-anchor="middle">7</text>
+<rect class="s-s" x="727.1" y="302.6" width="26.2" height="69.4"/>
+<text class="s-sval" x="740.2" y="297.6" text-anchor="middle">$607</text>
+<text class="s-lab" x="740.2" y="390" text-anchor="middle">Nov</text>
+<rect class="s-m" x="772.3" y="160.0" width="26.2" height="88.0"/>
+<text class="s-val" x="785.4" y="154.0" text-anchor="middle">11</text>
+<rect class="s-s" x="772.3" y="341.4" width="26.2" height="30.6"/>
+<text class="s-sval" x="785.4" y="336.4" text-anchor="middle">$268</text>
+<text class="s-lab" x="785.4" y="390" text-anchor="middle">Dec</text>
+<text class="s-sval" x="785.4" y="403" text-anchor="middle">1–14</text>
+<text class="s-yr" x="49.5" y="407">2025</text>
+<text class="s-yr" x="275.9" y="407">2026</text>
+<line class="s-axis" x1="265.9" x2="265.9" y1="376" y2="412"/>
+<line class="s-avg" x1="46.0" x2="350.2" y1="140.6" y2="140.6"/>
+<line class="s-avg" x1="362.2" x2="576.1" y1="200.0" y2="200.0"/>
+<line class="s-avg" x1="588.1" x2="756.8" y1="132.0" y2="132.0"/>
+<path class="s-brk" d="M44.0,419 V424 H352.2 V419"/>
+<text class="s-avg-lab" x="198.1" y="440" text-anchor="middle">13.4 inquiries / mo</text>
+<text class="s-avg-sub" x="198.1" y="455" text-anchor="middle">$539 spend / mo</text>
+<path class="s-brk" d="M360.2,419 V424 H578.1 V419"/>
+<text class="s-avg-lab" x="469.2" y="440" text-anchor="middle">6.0 inquiries / mo</text>
+<text class="s-avg-sub" x="469.2" y="455" text-anchor="middle">$355 spend / mo</text>
+<path class="s-brk" d="M586.1,419 V424 H758.8 V419"/>
+<text class="s-avg-lab" x="672.5" y="440" text-anchor="middle">14.5 inquiries / mo</text>
+<text class="s-avg-sub" x="672.5" y="455" text-anchor="middle">$610 spend / mo</text>
+<line class="s-mark" x1="505.9" x2="505.9" y1="131.2" y2="248.0"/>
+<text class="s-note" x="510.9" y="116.8">Current ad</text>
+<text class="s-note" x="510.9" y="127.2">launches Jun 10</text>
+</svg></div>
+    </div>
+    <p class="note">Each person is counted once, in the month they first reached out. The first membership landing page entry is August 23, 2025, so August 2025 is a partial month for that page. December 2026 covers December 1 to 14, so it is left out of the August to November average. Spend comes from Meta for the membership ads; July 2025 ($364) falls outside the chart.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Meta ad performance</div>
+      <h2>The current ad brings people to the landing page for 21% less</h2>
+      <p>Since June 10, the current ad has put Ox Ridge in front of 34,564 people, 114,045 times in all, and brought 2,400 visits to the membership landing page. Each visit costs <strong>$1.41</strong>, compared with <strong>$1.78</strong> with the first ad.</p>
+    </div>
+    <div class="card tbl-wrap">
+      <table>
+        <thead>
+          <tr><th></th><th>First ad<span>Jul 10, 2025 · now off</span></th><th>Current ad<span>Jun 10, 2026 · active</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Amount spent</td><td>$5,219.70</td><td>$3,395.98</td></tr>
+          <tr><td>People reached</td><td>63,646</td><td>34,564</td></tr>
+          <tr><td>Impressions</td><td>191,339</td><td>114,045</td></tr>
+          <tr><td>Landing page views</td><td>2,928</td><td>2,400</td></tr>
+          <tr class="key"><td>Cost per landing page view</td><td>$1.78</td><td>$1.41</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Figures are lifetime totals for each ad from Meta Ads Manager, through December 14, 2026.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What people asked about</div>
+      <h2>Riding draws the most interest, and a third of inquirers want more than one sport</h2>
+      <p>65 people picked two or more of riding, racquet sports and padel. Since the budget returned in August 2026, riding appears in 68% of inquiries and multi-sport interest has risen to 42%.</p>
+    </div>
+    <div class="card">
+      <h3>How many of the 193 inquirers chose each</h3>
+      <p class="note" style="margin:-6px 0 14px">Many people chose more than one, so these add up to more than 193.</p>
+      <div class="hb">
+<div class="hb-row"><div class="hb-label">Riding</div><div class="hb-track"><span class="hb-fill top" style="width:calc((100% - 6.5em) * 1.000)"></span><span class="hb-val">111 <small>58%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Squash / racquet sports</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.793)"></span><span class="hb-val">88 <small>46%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Padel</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.532)"></span><span class="hb-val">59 <small>31%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">General membership</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.090)"></span><span class="hb-val">10 <small>5%</small></span></div></div>
+      </div>
+    </div>
+    <p class="note">"Squash" was renamed "Racquet Sports" on the membership landing page in August 2026, and "Provisional Padel" became "Padel." They are combined here. Get in Touch messages were sorted by what the person wrote; 23 of the 34 people who used only that form asked about riding.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Lead quality</div>
+      <h2>Most inquirers are reachable by phone, and their form comments show families, experienced players and people already tied to the club</h2>
+    </div>
+    <div class="facts">
+      <div class="fact"><div class="v">93%</div><div class="d">of membership landing page inquirers left a phone number (148 of 159). The Get in Touch form has no phone field.</div></div>
+      <div class="fact"><div class="v">72</div><div class="d">people added a comment or question when they filled out the form, 37% of all inquirers.</div></div>
+      <div class="fact"><div class="v">8</div><div class="d">people reached out more than once, including four who came back more than two months later.</div></div>
+    </div>
+    <div class="two-col">
+      <div class="card">
+        <h3>What the 72 form comments say</h3>
+        <p class="note" style="margin:-6px 0 14px">Many comments cover more than one topic, so these add up to more than 72.</p>
+        <div class="hb">
+<div class="hb-row"><div class="hb-label">Asked about pricing or fees</div><div class="hb-track"><span class="hb-fill top" style="width:calc((100% - 6.5em) * 1.000)"></span><span class="hb-val">18 <small>25%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Inquiring for a child</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 1.000)"></span><span class="hb-val">18 <small>25%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Experienced player or rider</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.944)"></span><span class="hb-val">17 <small>24%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Already connected to the club</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.778)"></span><span class="hb-val">14 <small>19%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Lives nearby or is moving here</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.611)"></span><span class="hb-val">11 <small>15%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Beginner</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.556)"></span><span class="hb-val">10 <small>14%</small></span></div></div>
+<div class="hb-row"><div class="hb-label">Inquiring for a couple or family</div><div class="hb-track"><span class="hb-fill" style="width:calc((100% - 6.5em) * 0.500)"></span><span class="hb-val">9 <small>13%</small></span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Phone area code of the 148 who left a number</h3>
+        <div class="share">
+          <div class="seg c1" style="flex:55">37%</div>
+          <div class="seg c2" style="flex:30">20%</div>
+          <div class="seg c3" style="flex:12">8%</div>
+          <div class="seg c4" style="flex:9">6%</div>
+          <div class="seg c5" style="flex:42">28%</div>
+        </div>
+        <div class="share-key">
+          <span><i style="background:var(--green)"></i>Southwest CT, 203 or 475 (55)</span>
+          <span><i style="background:var(--green-mid)"></i>New York City (30)</span>
+          <span><i style="background:var(--brass)"></i>New Jersey and Long Island (12)</span>
+          <span><i style="background:var(--green-soft)"></i>Westchester and Hudson Valley (9)</span>
+          <span><i style="background:var(--line)"></i>Elsewhere (42)</span>
+        </div>
+        <p class="note">Mobile numbers keep their original area code when people move, so this shows where numbers were issued, not where people live.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What a new member is worth</div>
+      <h2>One new Racquets Family membership covers all of the membership ad spend to date</h2>
+      <p>Each figure below is the initiation fee plus the first 12 months of dues, compared with the <strong>$8,616</strong> spent on membership ads since July 2025.</p>
+    </div>
+    <div class="card tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Membership</th><th>To join</th><th>Dues</th><th>First year</th><th>Share of ad spend to date</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>All Access, Active</td><td>$25,000</td><td>$350 / mo</td><td>$29,200</td><td>339%</td></tr>
+          <tr><td>All Access, Associate</td><td>$10,000</td><td>$400 / mo</td><td>$14,800</td><td>172%</td></tr>
+          <tr class="key"><td>Racquets Family</td><td>$4,000</td><td>$400 / mo</td><td>$8,800</td><td>102%</td></tr>
+          <tr><td>Riding Only</td><td>$4,000</td><td>$325 / mo</td><td>$7,900</td><td>92%</td></tr>
+          <tr><td>Racquets Individual Adult</td><td>$1,000</td><td>$270 / mo</td><td>$4,240</td><td>49%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Dues and initiation fees are from oxridge.com/membership as of December 14, 2026.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Next steps</div>
+      <h2>What we recommend for the next stretch</h2>
+    </div>
+    <ul class="ideas">
+      <li><h4>Add "How did you hear about us?" to the form</h4><p>Fourteen people mentioned a friend, a membership, an event or a past visit in their form comments without being asked. One question would capture this for everyone and show how much comes from the ads and how much from word of mouth.</p></li>
+      <li><h4>Plan the budget around the seasons</h4><p>Inquiries were strongest in September and October and lower from March through July. Comparing next spring with this one will show how much of that is seasonal, so spend can be timed to it.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>About the numbers</h3>
+    <ul>
+      <li>Sources: entries from the membership landing page and Get in Touch form, and Meta Ads Manager data for the membership ads.</li>
+      <li>Test entries and repeat submissions were removed, so each person is counted once.</li>
+      <li>Inquiries are counted from the form entries themselves, not from Meta's lead counts.</li>
+      <li>Data runs through December 14, 2026, so December is a partial month.</li>
+    </ul>
+    <div class="meta">Prepared by SignUpEngine · December 14, 2026</div>
+  </div>
+</footer>
+
+<script>
+/* Keep the last two words of each text block together so no line ends with a single word */
+(function () {
+  function tie() {
+    document.querySelectorAll('h1, h2, h3, h4, p, li, .d, .l, td, th, .hb-label').forEach(function (el) {
+      if (el.querySelector('p, li, h1, h2, h3, h4')) return;
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), node, last = null;
+      while ((node = walker.nextNode())) { if (/\S/.test(node.textContent)) last = node; }
+      if (last) last.textContent = last.textContent.replace(/[ \t\n]+(\S+\s*)$/, ' $1');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tie); else tie();
+})();
+</script>
+
+</body>
+</html>

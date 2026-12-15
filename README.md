@@ -65,3 +65,4 @@ this device" saves the key so that client's other reports open without asking ag
 - `stand-for-the-silent/`: Stand for the Silent
 - `eurobronze/`: EuroBronze
 - `signupengine/`: SignUpEngine (our own tools)
+- `ox-ridge/`: Ox Ridge Riding & Racquet Club

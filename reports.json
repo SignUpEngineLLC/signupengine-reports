@@ -27,6 +27,17 @@
       }
     ]
   },
+  "ox-ridge": {
+    "name": "Ox Ridge Riding & Racquet Club",
+    "reports": [
+      {
+        "slug": "2026-12-membership-inquiries",
+        "title": "Membership Inquiries Report",
+        "note": "August 2025 to 14 December 2026",
+        "protected": false
+      }
+    ]
+  },
   "signupengine": {
     "name": "SignUpEngine",
     "reports": [
