@@ -1,31 +1,99 @@
 <!DOCTYPE html>
+<!-- signupengine-reports:locked -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ox Ridge Riding &amp; Racquet Club</title>
+<title>Reports and previews</title>
 <style>
-  body{margin:0;background:#F5F7F5;color:#0F2A33;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px} .sub{color:#5C7078;margin:0 0 28px}
-  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C7078;margin:28px 0 6px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid #B9D3D9;padding:14px 0}
-  a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
-  small{display:block;color:#5C7078;margin-top:2px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#F5F7F5;color:#0F2A33;
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  form{width:100%;max-width:380px;background:#fff;border:1px solid #B9D3D9;border-top:3px solid #0F2A33;padding:28px 24px}
+  .who{margin:0;color:#5C7078;font-size:13px}
+  h1{font-size:20px;margin:6px 0 20px;line-height:1.25}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9FB2B8;border-radius:0}
+  input[type=password]:focus{outline:2px solid #2E7D8F;outline-offset:1px}
+  .row{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:13px;color:#5C7078}
+  button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:0;background:#2E7D8F;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  .err{color:#A8412F;font-size:13px;min-height:1.2em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Ox Ridge Riding &amp; Racquet Club</h1>
-  <p class="sub">Prepared by SignUpEngine</p>
-  <h2>Reports</h2>
-  <ul>
-    <li><a href="2026-12-membership-inquiries/">Membership Inquiries Report</a>
-      <small>August 2025 to 14 December 2026</small></li>
-  </ul>
-</div>
+<form id="f" autocomplete="off">
+  <p class="who">Prepared for Ox Ridge Riding &amp; Racquet Club</p>
+  <h1>Reports and previews</h1>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" required autofocus>
+  <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+  <button id="go">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+  var P = {"n": 600000, "w": [{"k": "ox-ridge", "s": "zsTv/fJtoIetwb10T6P23g==", "i": "hvmeOptS6JGVJXOr", "d": "xik1rKDhQnbU9/6a715YvQzm+IjW5N39J0WE9r+ZbFmW+57a8kD7uFKeAA5cPjzR"}, {"k": "_master", "s": "FAcN8Ry7gLc9cuTVUxM20A==", "i": "mn7rXwcIf/kbRcnt", "d": "t1bqYWsI++TTeEGZazohxXkPEBk8ro06nkNXFSrP8Kh9KlznLnvCykQhrL3lefJJ"}], "i": "yuHfT8W2YJJb2U60", "d": "oTlnIjy+VqzQRTY5iTU2UBk0zpdguidN6M39ZH3RcX7dIZkcTBTLuzxDG+Bh7/RFPQeCEA1IwJGAqKArzkdrwoG66SVGlK8xNLsktyrm9lvrH7LTJSV8T+N4VVNkFu+2M/A0YzTL3goYrqfzckEPEo0ytHDUG+fcV2nf2LMq542dFBa/xqyxiA6QK5IXdHfIrkwxMvYvOsITvuDfUP/QS3u5d9JR1Zbrp50NfTk5kLRBCCK+ln735V5LJ+w8I/dOWHsQpn4FC2f07bo0zUHBdaI82Xby2Fqzt3ng+hBwt08ZMlqQN5/b/hx0/5Nln3urIppPwPVVCEGeEZbMMlm3vwTJBFAQ33F4OGZrK/6E3ijM6sapNtV8O4lXDFOyiNNAqUEg1M0j0ygN2JRqygVDLMNnOWMkR2q+IpSe8MyTH2R0qtXofFEQb7mY/EIxF046284n2PYag1bBpLvEi8nsDJJF+16XUjkfyF/61cKjtID8/AKC7TCbtNHrGxivCSqULq6Ez9JxleioO6YPrWo6dwssizyDODNfp7ljLfucbafG8a/yYs77m393t12/ipL5UT+ZzB6AsE9TDWi05czaDQ7ZLcqTR+5/TRUKdUELYbvz1FprYvwbDdQQFOdjyE7f/X6mgKhhwbA7AZr0lmjCeUohyGTSoIZFn6OJZ7I5enKhq8bMLzXIupjtmLAGEJdmbb2SDPqVl8O7Efm/cF8fjPCx0oq2btLNppm5axvsfEvMqt8B7HF3FxukyNNXwIK4nhZW5kd+2lTpTvuXA1QqunnBtq+RThcPyfHgXp77ytKPIPaZV1Y6pMrgfinKBU1EMoCoUqHWouMQOFsAqcRC/NqR2giLSo0EsTHDk4sIya4Nxa8pTdP5LRvErb7kRe5Ggds3bqmYbApH5by/Iz23erYZ/yFhuJNn2lMs5nK0BzTd9a4njHxF0JrDbArCiAgzpw3uJgJ1Uj9+deWbLAeBC9Q9gjr5aatt0Ux86J4O59E6Yi0cCI1W7pxIeS2O+lS9GJckX1z7wXtgCpLZ2tJj+H6oY9mHAdeiq3RV93dp+88B1ubxAnIAURvNKAS/EfFDR7YqhOUktu+BQrMvV990uv+dy6PeJtbL3mpGWnwRYNe9e4bRwiaOxMHB6mcJKbomDrHwLP1A9NNHC7NLwjpCIW2hjydGldB//urjiimWnxifJinoJmijVMl1L74iDZc2VrcrB7d6EB/lCUsqC/TmIAz4BUBdX8B6/KRMueIkpmU/nDa8KLEvJMFrerqhTJz4X+vQzUxOqAwdxBzG9Jm5D+a2xftZQOBnaV2HnsqfvokSGzlUK6SmG8SCPQJaSBo7WBQOjQMCglQrtJ/HGm06Tyop4S6B1S2VT5nQgbKXkawqNQ9djqRa1t1/9cS/XKZ/3i+LQZxjXyvemW5Dxcf6E+o/wh46AiMgqHGw+0qUpOr1A8HanIKEBPKK7NIF3x3jV//cEKKKAuYaxR2453Px83qvMQD1Flu977liZjFcjkQJFA=="};
+  var PREFIX = "ser-key-";
+  function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
+    // A remembered key decrypts while this page is still loading; document.open() at that
+    // point appends to the lock page instead of replacing it, so wait for load first.
+    if (document.readyState !== "complete") {
+      await new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    }
+    document.open(); document.write(page); document.close();
+  }
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
+  }
+  var err = document.getElementById("err"), go = document.getElementById("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
+  document.getElementById("f").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = ""; go.disabled = true; go.textContent = "Checking\u2026";
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
+    }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
+  });
+})();
+</script>
 </body>
 </html>

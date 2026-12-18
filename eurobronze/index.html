@@ -1,31 +1,99 @@
 <!DOCTYPE html>
+<!-- signupengine-reports:locked -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>EuroBronze</title>
+<title>Reports and previews</title>
 <style>
-  body{margin:0;background:#F5F7F5;color:#0F2A33;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px} .sub{color:#5C7078;margin:0 0 28px}
-  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C7078;margin:28px 0 6px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid #B9D3D9;padding:14px 0}
-  a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
-  small{display:block;color:#5C7078;margin-top:2px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#F5F7F5;color:#0F2A33;
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  form{width:100%;max-width:380px;background:#fff;border:1px solid #B9D3D9;border-top:3px solid #0F2A33;padding:28px 24px}
+  .who{margin:0;color:#5C7078;font-size:13px}
+  h1{font-size:20px;margin:6px 0 20px;line-height:1.25}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9FB2B8;border-radius:0}
+  input[type=password]:focus{outline:2px solid #2E7D8F;outline-offset:1px}
+  .row{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:13px;color:#5C7078}
+  button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:0;background:#2E7D8F;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  .err{color:#A8412F;font-size:13px;min-height:1.2em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>EuroBronze</h1>
-  <p class="sub">Prepared by SignUpEngine</p>
-  <h2>Reports</h2>
-  <ul>
-    <li><a href="2026-10-glow-guide-quiz/">Glow Guide Quiz Report</a>
-      <small>28 April to 27 October 2026 · prepared October 2026</small></li>
-  </ul>
-</div>
+<form id="f" autocomplete="off">
+  <p class="who">Prepared for EuroBronze</p>
+  <h1>Reports and previews</h1>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" required autofocus>
+  <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+  <button id="go">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+  var P = {"n": 600000, "w": [{"k": "eurobronze", "s": "USKPpQh1MqQOWiYqWt/U4g==", "i": "KvsLZQ63MXizOCET", "d": "PmA5FoXZ7DMA/SIraK6Gc/cDyai0cguIULS5LU578X4RlUcBPviv+ecWpmYSgMz5"}, {"k": "_master", "s": "FAcN8Ry7gLc9cuTVUxM20A==", "i": "OaIQ4/TIOd3RCdn3", "d": "nfo07ALbf/C+nkUnk+4bPL7GlpE982KDd7Z2ZK/7qyK7cRqgQEXmjcBYpRkc+Iko"}], "i": "j9cRUCMkOEsP0qYY", "d": "gq5Zzs8moVHdF9qzR8uc8jKrrTX1DXoJzy51M1RIioP/idJOas1ei+WxkwHGYGwMdAZbRgPXc2RPLQi8C6CC4rrtpIV+dUwpJLmXnOE1b3kruSV0neTHXp3pOBxs2+OF3gPvnXuuMqqmxQIdMLypSJyg5Qiu5jQQKVmO9M3piYTMkBTWRnS+5gR/y8WEP6jZmfaGF1yDtDbVc0Fhs8v/7X9oe+cs5ofiPrdfKnkGvbcayUgHWAf7TxTjxX33mEsgAoJ0j/Tz/cdxeWS69iEG8hY+iu3/a404B67XxVOnRF0Lq+vcV5wjIZTuE6Hu66tT5HE8qzj01M0L4hoTgBSibgMv0gwnX3+iwU43UQ4a5mcYWWqoGX4zz9K6xokRHrURM1d902v/BX0Pc1zIuSZNsJBHp9sIAI2CQQovsbM4o57hu2xnHQzKJqf6/fySfSxg7WcxgH2pro2prF0H7cQ5bFMpstrAe+PqPmFx6yhbZr0p9DigZuXycSxDqXy9oVt9wqLQBikcNkaxIAwfqZVHddsNCvz/4vjmD+OR7ZwRPT2YfQgQaQjtSC0jObCIWstAv5+0PsF/SjrhcgkEmqhpyEJjxJgh6Foj0EOXJUkolXAGPjiLWvdequ3PFt5mhaqVBj7DTxNIo9+Rj6fCMKgcIS5viL6fQgan55YAyXlGDlJBkUC4vPLAU3Bus5jrzfqo0W9h1qwRas9sik/geOaEY+fti2CEffS6ebbTsdzGkhpslckQSwDULWuaYCECCHtOeE0smuCVOo3F5vyUSyAEZP9H6wyNe1AJ793SPZH/itbrM9w950DH8bepNa8PneeMKwyz9B0Pn46zArXbPgBo2GNUnNcMKSemZecaBewuCO640CxK2SJsn1qyoaVrc53sQwLqjfjBRWZPLWxugT/vBYBPE7H8LgFv76zCZhKyWinbRqxXZDLWlUz2vtz5kNIg7Lhs3X2TDU7NXLQSkzyXq5nfMPlwGpZjE2N2SEDrJPb93eZTa8d09akPTp9xAymqp796AKFGjb2NepbSaRqm7+2YqNHCwFIhMEW8TKE5OD0mrwZpEoIEwGXZ4munndYIvaP1hXfPn1nlDEFh/GcsSiKb/gnI6jN9Ko0MSXZEbWwAQKQBn4gqi1kIV+ygLm3rcZilOARzW0jrajm7o4lfEwgpgwMoEcAlCIFMA70omLI5P96SPqwNSKKx1j1bt9IX2t2wN/p600GgNDoHJufHoS3JpQxFVwrBUvfS4u/Sqpqd3HgwmTEeO9TULiN3L6jpe9lq5ycVou026PkCjntqIPyD1rgpHyDT8o9I1TEVuubEGmJIxOu72A4pnxPtbGuw4wVzq7zIBqC/JvH8VwthPh8Lz18Qc4gwrw8TJGSxQmNrdiGSbsxgQ220SKHIV2EaWo6QUx8KADQhVM2D++i2z/BbzXtPleVOulxjg6wLOySKkEYjy4Bj8lJjzsXa"};
+  var PREFIX = "ser-key-";
+  function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
+    // A remembered key decrypts while this page is still loading; document.open() at that
+    // point appends to the lock page instead of replacing it, so wait for load first.
+    if (document.readyState !== "complete") {
+      await new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    }
+    document.open(); document.write(page); document.close();
+  }
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
+  }
+  var err = document.getElementById("err"), go = document.getElementById("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
+  document.getElementById("f").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = ""; go.disabled = true; go.textContent = "Checking\u2026";
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
+    }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
+  });
+})();
+</script>
 </body>
 </html>

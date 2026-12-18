@@ -8,10 +8,10 @@
 
 For every report listed in reports.json:
   _private/sources/<client>/<slug>.html  ->  <client>/<slug>/index.html
-Unprotected reports are copied with a noindex tag added. Protected reports are
-AES-256-GCM encrypted with a key derived from the client's password
+Every page, including each generated <client>/index.html list, is AES-256-GCM
+encrypted and opens with either the client's password or the team master password
 (_private/passwords.json, PBKDF2-SHA256), so only the locked page and ciphertext
-are ever published. Also regenerates each <client>/index.html report list.
+are published. A report with "protected": false is published unlocked instead.
 
 _private/ is gitignored: it never leaves this PC.
 """
@@ -36,6 +36,7 @@ PASSWORDS = PRIVATE / "passwords.json"
 ITERATIONS = 600_000
 NOINDEX = '<meta name="robots" content="noindex, nofollow">'
 LOCK_MARKER = "<!-- signupengine-reports:locked -->"
+MASTER = "_master"  # passwords.json entry for the team password that opens every page
 
 
 def add_noindex(page: str) -> str:
@@ -47,24 +48,59 @@ def add_noindex(page: str) -> str:
 
 def derive_key(password: str, salt: bytes) -> bytes:
     kdf = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITERATIONS)
-    return kdf.derive(password.encode("utf-8"))
+    # Passwords ignore case and surrounding spaces; LOCK_TEMPLATE does the same.
+    return kdf.derive(password.strip().upper().encode("utf-8"))
 
 
 def b64(data: bytes) -> str:
     return base64.b64encode(data).decode("ascii")
 
 
-def lock_page(page: str, client_id: str, client_name: str, title: str, password: str, salt: bytes) -> str:
+def lock_page(page: str, client_id: str, client_name: str, title: str, keys: dict[str, tuple[bytes, bytes]]) -> str:
+    """Encrypt a page with a random key, then wrap that key once per password.
+
+    keys maps a name (the client id, or MASTER) to its (salt, derived key).
+    """
+    page_key = secrets.token_bytes(32)
     iv = secrets.token_bytes(12)
-    ct = AESGCM(derive_key(password, salt)).encrypt(iv, page.encode("utf-8"), None)
-    payload = json.dumps({"c": client_id, "s": b64(salt), "i": b64(iv), "n": ITERATIONS, "d": b64(ct)})
-    return (
+    ct = AESGCM(page_key).encrypt(iv, page.encode("utf-8"), None)
+    wraps = []
+    for name, (salt, key) in keys.items():
+        wrap_iv = secrets.token_bytes(12)
+        wrapped = AESGCM(key).encrypt(wrap_iv, page_key, None)
+        wraps.append({"k": name, "s": b64(salt), "i": b64(wrap_iv), "d": b64(wrapped)})
+    payload = json.dumps({"n": ITERATIONS, "w": wraps, "i": b64(iv), "d": b64(ct)})
+    result = (
         LOCK_TEMPLATE.replace("{{MARKER}}", LOCK_MARKER)
         .replace("{{NOINDEX}}", NOINDEX)
         .replace("{{CLIENT}}", html.escape(client_name))
         .replace("{{TITLE}}", html.escape(title))
         .replace("{{PAYLOAD}}", payload)
     )
+    # Belt and braces: the page's own text must never appear in its locked version.
+    body = re.sub(r"<[^>]+>", " ", page.split("<body", 1)[-1])
+    probe = max(re.findall(r"[A-Za-z][^<>\n]{40,}", body) or [""], key=len)[:40]
+    if probe and probe in result:
+        raise ValueError("locked output contains page text")
+    return result
+
+
+def load_keys(config: dict, errors: list[str]) -> dict[str, tuple[bytes, bytes]]:
+    """Derive one key per client plus the master key, reporting missing or reused passwords."""
+    passwords = json.loads(PASSWORDS.read_text(encoding="utf-8")) if PASSWORDS.exists() else {}
+    keys, seen = {}, {}
+    for name in [MASTER, *config]:
+        entry = passwords.get(name) or {}
+        if not entry.get("password") or not entry.get("salt"):
+            errors.append(f"_private/passwords.json needs a password and salt for {name!r}")
+            continue
+        normal = entry["password"].strip().upper()
+        if normal in seen:
+            errors.append(f"{name!r} and {seen[normal]!r} have the same password")
+        seen[normal] = name
+        salt = bytes.fromhex(entry["salt"])
+        keys[name] = (salt, derive_key(entry["password"], salt))
+    return keys
 
 
 # Optional "kind" on a report entry; each kind gets its own heading on the client page.
@@ -77,10 +113,9 @@ def client_index(name: str, reports: list[dict]) -> str:
     groups: dict[str, list[str]] = {heading: [] for heading in KINDS.values()}
     for r in reports:
         heading = r.get("section") or KINDS.get(r.get("kind", "report"), "Reports")
-        lock = ' <span class="lock" title="Password protected">&#128274;</span>' if r.get("protected") else ""
         note = f'\n      <small>{html.escape(r["note"])}</small>' if r.get("note") else ""
         groups.setdefault(heading, []).append(
-            f'    <li><a href="{html.escape(r["slug"])}/">{html.escape(r["title"])}</a>{lock}{note}</li>'
+            f'    <li><a href="{html.escape(r["slug"])}/">{html.escape(r["title"])}</a>{note}</li>'
         )
     sections = [
         f"  <h2>{html.escape(heading)}</h2>\n  <ul>\n" + "\n".join(items) + "\n  </ul>"
@@ -92,10 +127,14 @@ def client_index(name: str, reports: list[dict]) -> str:
 
 def main() -> int:
     config = json.loads((ROOT / "reports.json").read_text(encoding="utf-8"))
-    passwords = json.loads(PASSWORDS.read_text(encoding="utf-8")) if PASSWORDS.exists() else {}
-    errors = []
+    errors: list[str] = []
+    keys = load_keys(config, errors)
+    if errors:  # never publish anything when a page could end up without its password
+        print("Errors:", *errors, sep="\n  ", file=sys.stderr)
+        return 1
 
     for client_id, client in config.items():
+        page_keys = {client_id: keys[client_id], MASTER: keys[MASTER]}
         for r in client["reports"]:
             src = SOURCES / client_id / f'{r["slug"]}.html'
             out = ROOT / client_id / r["slug"] / "index.html"
@@ -106,18 +145,8 @@ def main() -> int:
                 continue
             page = add_noindex(src.read_text(encoding="utf-8"))
 
-            if r.get("protected"):
-                entry = passwords.get(client_id)
-                if not entry or not entry.get("password"):
-                    errors.append(f"{client_id}/{r['slug']} is protected but _private/passwords.json has no password for {client_id!r}")
-                    continue
-                result = lock_page(page, client_id, client["name"], r["title"], entry["password"], bytes.fromhex(entry["salt"]))
-                # Belt and braces: the report's own text must never appear in a locked page.
-                body = re.sub(r"<[^>]+>", " ", page.split("<body", 1)[-1])
-                probe = max(re.findall(r"[A-Za-z][^<>\n]{40,}", body) or [""], key=len)[:40]
-                if LOCK_MARKER not in result or (probe and probe in result):
-                    errors.append(f"{client_id}/{r['slug']}: locked output failed the plaintext check, not written")
-                    continue
+            if r.get("protected", True):
+                result = lock_page(page, client_id, client["name"], r["title"], page_keys)
                 state = "locked"
             else:
                 result = page
@@ -140,15 +169,16 @@ def main() -> int:
             print(f"  {'moved':6}  {client_id}/{old}/ -> {new}/")
 
         (ROOT / client_id / "index.html").write_text(
-            client_index(client["name"], client["reports"]), encoding="utf-8", newline="\n"
+            lock_page(client_index(client["name"], client["reports"]), client_id, client["name"], "Reports and previews", page_keys),
+            encoding="utf-8",
+            newline="\n",
         )
 
-    # Any page on disk that claims to be locked but isn't listed as protected would be a
-    # stale leftover; any listed-protected page without the marker would be a leak.
+    # Any protected page on disk without the marker would be a leak.
     for client_id, client in config.items():
         for r in client["reports"]:
             out = ROOT / client_id / r["slug"] / "index.html"
-            if r.get("protected") and out.exists() and LOCK_MARKER not in out.read_text(encoding="utf-8"):
+            if r.get("protected", True) and out.exists() and LOCK_MARKER not in out.read_text(encoding="utf-8"):
                 errors.append(f"LEAK RISK: {out.relative_to(ROOT)} is protected but not locked. Do not push.")
 
     if errors:
@@ -173,7 +203,6 @@ CLIENT_INDEX_TEMPLATE = """<!DOCTYPE html>
   ul{list-style:none;padding:0;margin:0}
   li{border-top:1px solid #B9D3D9;padding:14px 0}
   a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
   small{display:block;color:#5C7078;margin-top:2px}
 </style>
 </head>
@@ -231,18 +260,25 @@ LOCK_TEMPLATE = """<!DOCTYPE html>
   <label for="pw">Password</label>
   <input type="password" id="pw" required autofocus>
   <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
-  <button id="go">View report</button>
+  <button id="go">Open</button>
   <p class="err" id="err" role="alert"></p>
 </form>
 <script>
 (function(){
   var P = {{PAYLOAD}};
-  var KEY = "ser-key-" + P.c;
+  var PREFIX = "ser-key-";
   function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
-  function store(){ try { return window.localStorage; } catch (e) { return null; } }
-  async function open(key){
-    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, key, unb64(P.d));
-    var page = new TextDecoder().decode(buf);
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
     // A remembered key decrypts while this page is still loading; document.open() at that
     // point appends to the lock page instead of replacing it, so wait for load first.
     if (document.readyState !== "complete") {
@@ -250,36 +286,43 @@ LOCK_TEMPLATE = """<!DOCTYPE html>
     }
     document.open(); document.write(page); document.close();
   }
-  async function derive(pw){
-    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
-    return crypto.subtle.deriveKey({name:"PBKDF2", salt:unb64(P.s), iterations:P.n, hash:"SHA-256"},
-      base, {name:"AES-GCM", length:256}, true, ["decrypt"]);
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
   }
   var err = document.getElementById("err"), go = document.getElementById("go");
-  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected reports. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
-  // Same client password unlocks all of that client's reports, so a remembered key is reused.
-  var s = store(), saved = s && s.getItem(KEY);
-  if (saved) {
-    crypto.subtle.importKey("raw", unb64(saved), "AES-GCM", false, ["decrypt"]).then(open)
-      .catch(function(){ try { s.removeItem(KEY); } catch (e) {} });
-  }
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
   document.getElementById("f").addEventListener("submit", async function(ev){
     ev.preventDefault();
     err.textContent = ""; go.disabled = true; go.textContent = "Checking\\u2026";
-    try {
-      var key = await derive(document.getElementById("pw").value);
-      var raw = new Uint8Array(await crypto.subtle.exportKey("raw", key));
-      try { await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, key, unb64(P.d)); }
-      catch (e) { throw new Error("bad"); }
-      if (document.getElementById("rm").checked && s) {
-        try { s.setItem(KEY, btoa(String.fromCharCode.apply(null, raw))); } catch (e) {}
-      }
-      await open(key);
-    } catch (e) {
-      err.textContent = "That password didn't work. Please try again.";
-      go.disabled = false; go.textContent = "View report";
-      document.getElementById("pw").select();
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
     }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
   });
 })();
 </script>

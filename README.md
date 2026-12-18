@@ -5,26 +5,26 @@ Client reports published with GitHub Pages at https://signupenginellc.github.io/
 ## ⚠ This repo and its site are public
 
 Only publish reports that contain no personal data (names, emails, addresses, individual orders).
-`robots.txt` and the `noindex` meta tags keep pages out of search engines, but anyone with a link can
-open an unprotected report.
+Every page asks for a password, but treat that as a basic safeguard, not as security.
 
 ## Layout
 
 ```
-reports.json                          every client and report; "protected": true locks a report
+reports.json                          every client and report; pages are locked unless "protected": false
 build.py                              builds the site: uv run build.py
-<client>/index.html                   the client's report list (generated, don't edit)
+<client>/index.html                   the client's report list, locked (generated, don't edit)
 <client>/<yyyy-mm>-<slug>/index.html  one report (generated, don't edit)
 
 _private/                             gitignored, stays on this PC only
   sources/<client>/<slug>.html        the original report HTML
-  passwords.json                      one password per client: {"<client>": {"password", "salt"}}
+  passwords.json                      one password per client, plus "_master": {"<client>": {"password", "salt"}}
 ```
 
 ## Adding a report
 
 1. Save the original HTML as `_private/sources/<client>/<yyyy-mm>-<slug>.html`.
-2. Add the report to that client's `reports` list in `reports.json`. For a new client, add the client too.
+2. Add the report to that client's `reports` list in `reports.json`. For a new client, add the client too,
+   with its own password and a random 32-character hex salt in `_private/passwords.json`.
 3. Run `uv run build.py`, then commit and push to `main`. Pages redeploys in a minute or two.
 
 ### Page prototypes
@@ -40,27 +40,28 @@ the new version. Keep the old source file in `_private/sources/` as a record. Ea
 
 ## Password protection
 
-When a report is set to `"protected": true`, `build.py` encrypts it with AES-256-GCM. The key comes
-from the client's password (PBKDF2-SHA256, 600,000 iterations). Only the password page and the
-encrypted data are published; the readable report never reaches the repo. The page decrypts the
-report in the browser. Every protected report for a client uses the same password, and "Remember on
-this device" saves the key so that client's other reports open without asking again.
+Every page, including each client's report list, opens with either of two passwords:
 
-- The build refuses to run if a protected report's client has no password, and it checks that no
-  report text appears in the locked output.
-- Changing a client's password (or its `salt`) and rebuilding locks every one of that client's
-  reports with the new password. A copy someone downloaded earlier can still be opened with the old one.
-- Keep `_private/` backed up. If you lose `passwords.json`, a protected report can only be recovered
-  from the live site if someone remembers the password.
-- To lock a report that has already been published unprotected, you also have to purge its plain
-  version from the git history. Protection only hides what comes after it.
+- the client's own password, which opens all of that client's pages and nobody else's
+- the team master password (`_master`), which opens every page
+
+`build.py` encrypts each page with AES-256-GCM under a random key, then stores that key encrypted once
+per password (PBKDF2-SHA256, 600,000 iterations). The browser decrypts the page. Passwords ignore
+upper and lower case. "Remember on this device" keeps the key, so later visits open without asking;
+otherwise it lasts until the tab is closed.
+
+- The build refuses to run if a client or `_master` has no password, or if two of them match.
+- To publish one report without a password, set `"protected": false` on its entry.
+- To change a password, edit `_private/passwords.json`, rebuild and push. Devices that remembered the
+  old one are asked again.
+- Keep `_private/` backed up. It holds the passwords and the only readable originals.
 
 ## Clients
 
 - `nyjtl/`: NYJTL
 - `usta-midwest/`: USTA Midwest Tennis Center
 - `usta-national-campus/`: USTA National Campus
-- `jtcc/`: JTCC (password protected prototypes)
+- `jtcc/`: JTCC
 - `defiant-requiem/`: Defiant Requiem
 - `stand-for-the-silent/`: Stand for the Silent
 - `eurobronze/`: EuroBronze

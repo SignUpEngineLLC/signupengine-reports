@@ -1,41 +1,99 @@
 <!DOCTYPE html>
+<!-- signupengine-reports:locked -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Stand for the Silent</title>
+<title>Reports and previews</title>
 <style>
-  body{margin:0;background:#F5F7F5;color:#0F2A33;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px} .sub{color:#5C7078;margin:0 0 28px}
-  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C7078;margin:28px 0 6px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid #B9D3D9;padding:14px 0}
-  a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
-  small{display:block;color:#5C7078;margin-top:2px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#F5F7F5;color:#0F2A33;
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  form{width:100%;max-width:380px;background:#fff;border:1px solid #B9D3D9;border-top:3px solid #0F2A33;padding:28px 24px}
+  .who{margin:0;color:#5C7078;font-size:13px}
+  h1{font-size:20px;margin:6px 0 20px;line-height:1.25}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9FB2B8;border-radius:0}
+  input[type=password]:focus{outline:2px solid #2E7D8F;outline-offset:1px}
+  .row{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:13px;color:#5C7078}
+  button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:0;background:#2E7D8F;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  .err{color:#A8412F;font-size:13px;min-height:1.2em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Stand for the Silent</h1>
-  <p class="sub">Prepared by SignUpEngine</p>
-  <h2>Proposed website redesign</h2>
-  <ul>
-    <li><a href="redesign/start-a-chapter/v5/">Start a Chapter page, version 5</a>
-      <small>Page mockup · October 2026</small></li>
-    <li><a href="redesign/host-a-presentation/v6/">Host a Presentation page, version 6</a>
-      <small>Page mockup · October 2026</small></li>
-    <li><a href="redesign/are-you-okay-download/v3/">Are You Okay? guide download page, version 3</a>
-      <small>Page mockup · October 2026</small></li>
-    <li><a href="redesign/are-you-okay-toolkit/v7-8/">Are You Okay? Toolkit page, version 7.8</a>
-      <small>Page mockup · October 2026</small></li>
-    <li><a href="redesign/k2-curriculum/v24/">K-2 Curriculum and Book Bundle page, version 24</a>
-      <small>Page mockup · November 2026</small></li>
-    <li><a href="redesign/k2-download/v6/">K-2 bundle download page, version 6</a>
-      <small>Page mockup · November 2026</small></li>
-  </ul>
-</div>
+<form id="f" autocomplete="off">
+  <p class="who">Prepared for Stand for the Silent</p>
+  <h1>Reports and previews</h1>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" required autofocus>
+  <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+  <button id="go">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+  var P = {"n": 600000, "w": [{"k": "stand-for-the-silent", "s": "+NE7f+phkEf/ycVudCIvyA==", "i": "BkJ7NfJ5QBVwsvEy", "d": "o9MfRl5fK1qgPDfnicRMYgiY0107pnhRIGRRTtxwBGJd4zBYJ41jkNgGs/Xo/xlM"}, {"k": "_master", "s": "FAcN8Ry7gLc9cuTVUxM20A==", "i": "zZKkzw7dzQL/BslB", "d": "tysO6VCYBvnl1bfAmsfMDPMSp3Z9Zx5f2/uvPNKAq2vGV7Z2OepSuRwX9c8aPhhi"}], "i": "MDsVmiF8jhEGHVy3", "d": "Y8FrKLFiyTnUIfx8S8ycwoWNEdtokM2RtmK0SxMref6CN0EC17N/RR3+BvuX4hgHM7BFve8inhyXdxVbcLMXaDrr61fLytzUtoz2hiYPc7t7HMvai1Ykzrpy0QoE/4VSTCH/GVaEtAuwU9Vj6WHmymbzuWCCEchQ6xc/EdB/tZDbsCmsmkOe72ilrVmzN5njPKboPB8NuUrK4lGpKVHsMnJG/zcmf0S3zFAXGGTFAgFCem32lNzP5RvglOK2ZVOwZSqc7f8r6xDqPdNjmAIki+JIrbrUdg1MnXvIeSL0cZoXWy01znx3IiANWG88BJKQOEKYHibuIrv5RwEbcNcq2MF2sP8FXtymFbpGgHCToeus6MOPSSv4XYHZVFDaprmT/gpCtq9hKKhC1CVJM7guUHHl+nBEPo3iJZSVnxN9D6JSkONeE3v92GXc+1MRBSaLbqJ0JubJBXpYDiyVhxzXBqMzPokid7a9dQScilraiwZ4eDDcgfPRsvsfoBPvHO/h5PikiAGpaGLB5zsKYTlKR0TuV1nTP0PzdBtDznx/uk5DENagJbSJjw9fTGcw74dRCugVoCLlaSFB+6hZI+wY7Ot6wsGiAqCjN4B4EGuFS2t1DDNBe66B5Wjxnkj2xuSLDZwLHn6J+y2h0evRwLWrhrssIA5dlHLVzWlJM0Dqixah+Gunh5RWn6bKHAJZarBjHUmjEUqM1pSz7yK35Tkv9JulS75zYbfqza3dFDbYHGBqkuHksedWizrtzhGMjpJdL1xXU4MBn8m/FW03zjJfxnqbCqSmwQIAGc1M2C7OSh653hnF5FE0M1IUTufQOJHsEoKAkKw8oJ79N1G/+imGHXhD6lbfoqaTvFRkuSApDTOyviYYoy3pDPwJ81xOM4mgsU304UVGOy1r/4d2lhoGDYHXOnFixVWf4XhcGn0QSPAf6GGT2cGy1Z7zTreoXywv9aio5jhOlSliWRDW1DZ0ZvBaAjvmtsPf2iyVw28Thn9K0D/Co3sWmRTxFrLhtwXqN0rlh4PaF0FdUght0UvzzOzzYJaVcq4xJDQbwGsbilaoo8L9oazK5BVt3d36bE0QFO+vgIknpbntSl9VSDJap3V3JJxiU8lj0tUtgO72klXfODW5HYN6597UE6JEDhrWXDGXCRh2qfGQ4U6hQwKVtyO2M7sweT929L0rezNEl0cWIyifePBy32XNZwCdc8Gv5ox9k5hVOMT0ejwn11QE6HkrMohmAKt9wvP9/0tZlCIap1DHvNWY6PxbYXjIBk6+q6Xm7jxART1IP8tqrh974XSKGV+uDQ4GoJf25Cmi/OVS13UpcChfJVWYEymjB/JDL5PRZ/y0ffxxSWtHz2KqUzfWVYC8Oyh21RHPmMYrsVM7Sk3vvunCYFlnP6SFzclz7uIirNEajuzUf4pNiOAihAmBgI9PH5eX2b95fXC6NSBkNRR/Dbx726YpCFzaB3QZFSY/fnIl9wXoH6bbhXWegKSZYyyrN+PJkvrN+2yPSRxIl8F0WWKNJ4BPffbhYwBiqPaGIQklVM+o3bKvWDU9mIRsrEhh9qxbDdVFfMyeOHWmsBHLEA/ahCP3YUKA+14cael+z9gI1+NGQmLrN0SEwWzCfOjpU8lZofNP1eVQcnpV0c4+Ed3iaFIBljpX9NMp406i98Kxldjp3imnY5vdNNGuivr5Ik2EHIGumWTFFU/lABqlmfrNprlhMAgrMyqKodUaNGz1LrvM3v9IsxD5CBT7Jfg9nHKEFO0parkpMn5K7Vuobas+B/Zf3zTy6t4hg2UBV7Wwx405PTwIda3aVAvvf0qqHIN8CObhk/YgnJbfyC9iMCWzL36I/I0zcKq4r4M5x1iJ3N0OsW0ymj1NOuQqkpiMEzgVtk3J4c99HqdlBdUzEinmZIyz/uB9YEcUAomd2y+I5lgsfVnJ0S6fo5z6TjW/7Xw7HylnpTNidNYg4VJzvWV2eaE2MViHsuRuqtESyz7iipDLP89+iZetzVAMLectvdvaNzQYwpyoo2hj5JI3UJJhP7T0xJxB0IxgZKFIgOz24e435P3kT+ngbADGMN5oiDpRV6KUixE1bCxDWce4AHM9zBA2aCp1/cGA9xvfNuaOdUI/fEGsmkcKP6BUo2L97YGt8wzyb9OU2NNqeG1FX6In72QrGbm8ihWXBNrne5kV9KX3BOUZSugozck8+vVDz4lpAa97c26Yy0F0aJ2UEPiXKwcFoNeN8UeA0Sbae3b0BFNjjrzW4Vty1vQZyav/J9TzoRU+mzsk8Q65Hz4xfqyBC9np4A4FuTycxe01l9PiWo4sNTQPPKa3oz6uAT/JsD8SD5hvkETeLayMHHQKNY47dY63d+z/lBQXSAx+Id8JNsixGlihgwG2OUAXCZJUYxC75PbxqJIj36yIMOwOgVvcXGOIFt8qt7feSax/6KOd+Hdt9eL9jrWGfQaHv1r8cJr+dH912Ct3RvE5qmA/7fBmbpiNNA6Wp2U="};
+  var PREFIX = "ser-key-";
+  function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
+    // A remembered key decrypts while this page is still loading; document.open() at that
+    // point appends to the lock page instead of replacing it, so wait for load first.
+    if (document.readyState !== "complete") {
+      await new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    }
+    document.open(); document.write(page); document.close();
+  }
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
+  }
+  var err = document.getElementById("err"), go = document.getElementById("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
+  document.getElementById("f").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = ""; go.disabled = true; go.textContent = "Checking\u2026";
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
+    }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
+  });
+})();
+</script>
 </body>
 </html>

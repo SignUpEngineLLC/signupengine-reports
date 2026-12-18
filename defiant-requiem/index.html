@@ -1,31 +1,99 @@
 <!DOCTYPE html>
+<!-- signupengine-reports:locked -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Defiant Requiem</title>
+<title>Reports and previews</title>
 <style>
-  body{margin:0;background:#F5F7F5;color:#0F2A33;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px} .sub{color:#5C7078;margin:0 0 28px}
-  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C7078;margin:28px 0 6px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid #B9D3D9;padding:14px 0}
-  a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
-  small{display:block;color:#5C7078;margin-top:2px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#F5F7F5;color:#0F2A33;
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  form{width:100%;max-width:380px;background:#fff;border:1px solid #B9D3D9;border-top:3px solid #0F2A33;padding:28px 24px}
+  .who{margin:0;color:#5C7078;font-size:13px}
+  h1{font-size:20px;margin:6px 0 20px;line-height:1.25}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9FB2B8;border-radius:0}
+  input[type=password]:focus{outline:2px solid #2E7D8F;outline-offset:1px}
+  .row{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:13px;color:#5C7078}
+  button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:0;background:#2E7D8F;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  .err{color:#A8412F;font-size:13px;min-height:1.2em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Defiant Requiem</h1>
-  <p class="sub">Prepared by SignUpEngine</p>
-  <h2>E-blast previews</h2>
-  <ul>
-    <li><a href="terezin-eblast/v5/">Terezín anniversary e-blast, sample 5</a>
-      <small>E-blast preview · not sent · October 2026</small></li>
-  </ul>
-</div>
+<form id="f" autocomplete="off">
+  <p class="who">Prepared for Defiant Requiem</p>
+  <h1>Reports and previews</h1>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" required autofocus>
+  <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+  <button id="go">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+  var P = {"n": 600000, "w": [{"k": "defiant-requiem", "s": "erzFuUXMOWHp5ModEeCcSQ==", "i": "EYqddNiB3hLIvqp5", "d": "IdCe7YL2k3RBBjWFmT7xuO1O7Af+1c8IjxKek78CO3/kAFGF7SnSDZIYP1RcMbNR"}, {"k": "_master", "s": "FAcN8Ry7gLc9cuTVUxM20A==", "i": "AR5l3SHFf1698Fhq", "d": "rZwaGX01QGfwFplDwqceHTV+L6ZHckdadl2yFbac08v0cG8j/3t0GbmlsUDYsyvC"}], "i": "SROYKGpniQ6NgjVk", "d": "n+tRRLCTEjxIj3kK3h44v8jHY6piLampvUOJDXqGSZTgSo73AvvUnlLqVAj5/yBGuBFGpNdZixJOLlMcNMnZU5KYzdv7SCIvldskxc1qw0DiXkDM/6cPbyaW9+TDYzC9hjAZaw/jX1R1UhOw98KviRkKn14YoCyjPmjcS3XOvly7v62syRosdEDCr8Byjw6dToPjl9N3S6Xucjfl2AhQ52SMlc66WL4Cp9JNeKGTJl4Qy9zAA2oLsXsRwZNauu8ITlt68448sTsLlb2c/lqwbgqGZkzWGH3soBsJ2PBz9vWTvEzYiUkQYKqc3lL0eqjqCh+xTON/Pb2cUONuOQJPZyl03Kj03OhOQVzFTe3KXL5KpXD9hKDxJLBLoRLwtTl9DZOQ7Fsa7XjXL1JCtVGZDBgCAfpcRXbqnnRdZeGohzH2iuCqzIRzw31JxUIVvRphPIiOQZN3C34Hj+X8EG3jQXEnepwtFpBvkkz/2F8XLmiO1BgNq6jZAoN3fGoBmzSqHA9CFS2zHflpSJgEzbN0RGwb3ir+ZsbtRICP/USiPDDIYqI7ACLEAcrI605KMIDfeiYoWNQbM2Nvkllajr1yfp34wBb8igEepm5kfZoFlo05vHknJZqpKLY4IPa0uGA+xtpdTSCpGIiAb+NLFzT/AUWHsu74cENMEY5b9mmO1/QcxCRablwfLSjz5cvzWmXHIZ/ZXREm2lmphikDQnT0j0EALBAxwg/A8c6lBovEfAsYuIUmZ02IFpVO6fP1I1nyACYoUwFS3Sh3RrVIF9rI5d5+fPq3hm2jd3qr/Ec+7KQ+SBSUpJ24+M+9xXSuFlSPCA8AdiULTsYLKWXMBSYuKR++xNO7iV1UD/evd6Vml3Iu3rUHBFM00aDphOMRK1hKljfdBjHYO/kbiHUnWpmgrWuri8EIgYW34sIzdOLOF9OOfWaMqeyFQzRhsbx5R+2g806bZL89+v+oYWxeuGQWMu3SGCOntNhxvtcpFY+GuR8wRSN8Nw0zV4yhNkXKaeI+u80M6QKHvnyF5ecWyJ6XGh9WmVBiO+9Vmd0rz/xLAj+O110SU6H1dkWYq7KTC83O8V+swDzfkpLcQTnmUT/ozwY+wOnP6tHAoiC4d/isjFK4uEQWCUS8cgWVBNEdXqTP2I+hEAP6YQxLFpW5v6CRzvFjej9ZRiAx2ZkfdMY0KYO+JaQqy3r9vpXGwGojeIu/tUOk2Gv3qqxdHGjtOL8yYoQteO+Uraz1IJtklyE6ES0TRN4zlWWwDh5pBfkqOQ0txVqKunY10T8/HKgP1AZRsULzYtIwZHHl7DEflFNN+LrZfSdJLr1F0/PsRRDOFOAWOY5EryE48iBVSOzhHNhJTNOKL2a5x8W/54hoynIUnwGMmM2vmuVOwXwKVtlQSl1C5NWSsriptEx7T6mscUr356pk+QrJ3NMOBwySuIJ378WfDkw5NTd1urNWdSoSKS46r0ngYdDkKJRXni1X9b1Um1o="};
+  var PREFIX = "ser-key-";
+  function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
+    // A remembered key decrypts while this page is still loading; document.open() at that
+    // point appends to the lock page instead of replacing it, so wait for load first.
+    if (document.readyState !== "complete") {
+      await new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    }
+    document.open(); document.write(page); document.close();
+  }
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
+  }
+  var err = document.getElementById("err"), go = document.getElementById("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
+  document.getElementById("f").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = ""; go.disabled = true; go.textContent = "Checking\u2026";
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
+    }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
+  });
+})();
+</script>
 </body>
 </html>

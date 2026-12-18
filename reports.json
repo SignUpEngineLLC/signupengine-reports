@@ -5,8 +5,7 @@
       {
         "slug": "2026-09-tennis-now-cary-leeds",
         "title": "Tennis Now Program Report, Cary Leeds Center",
-        "note": "July to October 2026 · data through 23 September 2026",
-        "protected": false
+        "note": "July to October 2026 · data through 23 September 2026"
       }
     ]
   },
@@ -16,14 +15,12 @@
       {
         "slug": "2026-09-tennis-101",
         "title": "Tennis 101 Program Report",
-        "note": "July and October 2026 sessions · orders through 30 September 2026",
-        "protected": false
+        "note": "July and October 2026 sessions · orders through 30 September 2026"
       },
       {
         "slug": "2026-12-tennis-101-review",
         "title": "Tennis 101 Program Review",
-        "note": "July, October and January sessions · 11 June to 7 December 2026",
-        "protected": false
+        "note": "July, October and January sessions · 11 June to 7 December 2026"
       }
     ]
   },
@@ -33,8 +30,7 @@
       {
         "slug": "2026-12-membership-inquiries",
         "title": "Membership Inquiries Report",
-        "note": "August 2025 to 14 December 2026",
-        "protected": false
+        "note": "August 2025 to 14 December 2026"
       }
     ]
   },
@@ -45,8 +41,7 @@
         "slug": "new-player-value-simulator",
         "title": "New Player Value Simulator",
         "note": "Interactive calculator · December 2026",
-        "section": "Tools",
-        "protected": false
+        "section": "Tools"
       }
     ]
   },
@@ -57,8 +52,7 @@
         "slug": "marketing-dashboard/v3",
         "title": "Marketing dashboard prototype, version 3",
         "note": "Prototype with sample data · November 2026",
-        "kind": "prototype",
-        "protected": false
+        "kind": "prototype"
       }
     ]
   },
@@ -69,58 +63,49 @@
         "slug": "hp-live-design/v21",
         "title": "High Performance restructured prototype (live design), version 21",
         "note": "Page mockup · October 2026",
-        "kind": "prototype",
-        "protected": true
+        "kind": "prototype"
       },
       {
         "slug": "future-champs-pathway/wireframe-v2",
         "title": "Future Champs Pathway, wireframe version 2",
         "note": "Page wireframe · December 2026",
-        "kind": "prototype",
-        "protected": false
+        "kind": "prototype"
       },
       {
         "slug": "future-champs-pathway/wireframe",
         "title": "Future Champs Pathway, wireframe version 1",
         "note": "Page wireframe · December 2026",
-        "kind": "prototype",
-        "protected": true
+        "kind": "prototype"
       },
       {
         "slug": "2026-09-pcc-camper-retention",
         "title": "PCC Camper Retention, 2024 to 2026",
-        "note": "Summers 2024, 2025 and 2026 · prepared 4 September 2026",
-        "protected": false
+        "note": "Summers 2024, 2025 and 2026 · prepared 4 September 2026"
       },
       {
         "slug": "2026-10-hp-inquiries",
         "title": "High Performance Inquiry Form Summary",
-        "note": "13 June to 22 October 2026 · prepared October 2026",
-        "protected": false
+        "note": "13 June to 22 October 2026 · prepared October 2026"
       },
       {
         "slug": "2026-11-pcc-half-day-vs-full-day",
         "title": "Potomac Champs Camp 2026: Half Day vs Full Day",
-        "note": "Summer 2026 enrollment · roster exported 16 November 2026",
-        "protected": false
+        "note": "Summer 2026 enrollment · roster exported 16 November 2026"
       },
       {
         "slug": "2026-11-ltn-program-review",
         "title": "Learn Tennis Now: Program Review",
-        "note": "April 2024 to 29 November 2026 · College Park, Chantilly and Potomac",
-        "protected": false
+        "note": "April 2024 to 29 November 2026 · College Park, Chantilly and Potomac"
       },
       {
         "slug": "2026-11-ad-spend",
         "title": "2026 Ad Spend: Camps, LTN and Membership",
-        "note": "Meta and Google Ads · 1 January to 29 November 2026",
-        "protected": false
+        "note": "Meta and Google Ads · 1 January to 29 November 2026"
       },
       {
         "slug": "2026-12-new-player-value",
         "title": "What the People We Bring In Are Worth Over 24 Months",
-        "note": "New players 2025 and 2026, projected through 2028 · December 2026",
-        "protected": false
+        "note": "New players 2025 and 2026, projected through 2028 · December 2026"
       }
     ]
   },
@@ -131,8 +116,7 @@
         "slug": "terezin-eblast/v5",
         "title": "Terezín anniversary e-blast, sample 5",
         "note": "E-blast preview · not sent · October 2026",
-        "kind": "eblast",
-        "protected": false
+        "kind": "eblast"
       }
     ]
   },
@@ -142,8 +126,7 @@
       {
         "slug": "2026-10-glow-guide-quiz",
         "title": "Glow Guide Quiz Report",
-        "note": "28 April to 27 October 2026 · prepared October 2026",
-        "protected": false
+        "note": "28 April to 27 October 2026 · prepared October 2026"
       }
     ]
   },
@@ -159,48 +142,42 @@
         "title": "Start a Chapter page, version 5",
         "note": "Page mockup · October 2026",
         "kind": "prototype",
-        "section": "Proposed website redesign",
-        "protected": false
+        "section": "Proposed website redesign"
       },
       {
         "slug": "redesign/host-a-presentation/v6",
         "title": "Host a Presentation page, version 6",
         "note": "Page mockup · October 2026",
         "kind": "prototype",
-        "section": "Proposed website redesign",
-        "protected": false
+        "section": "Proposed website redesign"
       },
       {
         "slug": "redesign/are-you-okay-download/v3",
         "title": "Are You Okay? guide download page, version 3",
         "note": "Page mockup · October 2026",
         "kind": "prototype",
-        "section": "Proposed website redesign",
-        "protected": false
+        "section": "Proposed website redesign"
       },
       {
         "slug": "redesign/are-you-okay-toolkit/v7-8",
         "title": "Are You Okay? Toolkit page, version 7.8",
         "note": "Page mockup · October 2026",
         "kind": "prototype",
-        "section": "Proposed website redesign",
-        "protected": false
+        "section": "Proposed website redesign"
       },
       {
         "slug": "redesign/k2-curriculum/v24",
         "title": "K-2 Curriculum and Book Bundle page, version 24",
         "note": "Page mockup · November 2026",
         "kind": "prototype",
-        "section": "Proposed website redesign",
-        "protected": false
+        "section": "Proposed website redesign"
       },
       {
         "slug": "redesign/k2-download/v6",
         "title": "K-2 bundle download page, version 6",
         "note": "Page mockup · November 2026",
         "kind": "prototype",
-        "section": "Proposed website redesign",
-        "protected": false
+        "section": "Proposed website redesign"
       }
     ]
   }

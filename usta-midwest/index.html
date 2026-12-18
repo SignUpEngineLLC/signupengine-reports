@@ -1,33 +1,99 @@
 <!DOCTYPE html>
+<!-- signupengine-reports:locked -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>USTA Midwest Tennis Center</title>
+<title>Reports and previews</title>
 <style>
-  body{margin:0;background:#F5F7F5;color:#0F2A33;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px} .sub{color:#5C7078;margin:0 0 28px}
-  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C7078;margin:28px 0 6px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid #B9D3D9;padding:14px 0}
-  a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
-  small{display:block;color:#5C7078;margin-top:2px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#F5F7F5;color:#0F2A33;
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  form{width:100%;max-width:380px;background:#fff;border:1px solid #B9D3D9;border-top:3px solid #0F2A33;padding:28px 24px}
+  .who{margin:0;color:#5C7078;font-size:13px}
+  h1{font-size:20px;margin:6px 0 20px;line-height:1.25}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9FB2B8;border-radius:0}
+  input[type=password]:focus{outline:2px solid #2E7D8F;outline-offset:1px}
+  .row{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:13px;color:#5C7078}
+  button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:0;background:#2E7D8F;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  .err{color:#A8412F;font-size:13px;min-height:1.2em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>USTA Midwest Tennis Center</h1>
-  <p class="sub">Prepared by SignUpEngine</p>
-  <h2>Reports</h2>
-  <ul>
-    <li><a href="2026-09-tennis-101/">Tennis 101 Program Report</a>
-      <small>July and October 2026 sessions · orders through 30 September 2026</small></li>
-    <li><a href="2026-12-tennis-101-review/">Tennis 101 Program Review</a>
-      <small>July, October and January sessions · 11 June to 7 December 2026</small></li>
-  </ul>
-</div>
+<form id="f" autocomplete="off">
+  <p class="who">Prepared for USTA Midwest Tennis Center</p>
+  <h1>Reports and previews</h1>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" required autofocus>
+  <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+  <button id="go">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+  var P = {"n": 600000, "w": [{"k": "usta-midwest", "s": "QMDJ/9srtTFxBu/hf40+sg==", "i": "GGzHA9wM4lx1rGWv", "d": "I5RBvKp1Pr7g3WXfJZHjdvl1YZ7kUJYPxaLpbUksRnq6fEeFE0LPaW3TwOdGU5xu"}, {"k": "_master", "s": "FAcN8Ry7gLc9cuTVUxM20A==", "i": "V1T4AZIhzSker7ew", "d": "TN2NGOgqyhfGYVS8d5R+KMPF1ZAMshhlGL3z5lA2QQ4V8r/MbVNm8+DQnNJfxxlJ"}], "i": "Hm05Uz1IgkJA2tTk", "d": "/0CoUFKmzZDvJSIcF1oZ0k1S8SGRl+8x5cjau8H98DlRf0iadvAqJxE9+1WwcV9fVD2rRyWBAEC3fkZVi4kHcUaRBnHAxijXRx2rVtXyV9kU+nfWTO/ZLViltPoUh+ebmialRo6aSmdXps4rO6EfdF7PSWjYrncWEAm+MO5HGOYbmYVPvL9GlRb3g4Ap0wysL2bNXQmbN86I4vIN3wLBYFcGHD/hMVZBNN8NeNbX/2irLrAoOLenLurDNUr++QwK6q1xqrLg1Z1AQX03QFN+UG1+FqSXCKrUbjxP8vpkUCrj665Nl58/q89mIVqspUrxE0F71fuE6StWp6XfmpVD6lW9bozWV1Ml28StSCaVnSo/eRbYhdM3Ymi3GaPklqfe9jm97lQsBI9O2EA67+tO2lxe7OKMTCPa0qssPDntuRR6gXiASQ2Owj4NjsUwK5bd1ouzzNSxuR1CvLpVjeG5uyY2GZ39ekqup5WDaFCzHnYEj1EULtX7f1SZqUU+c0x235/YOB+z9ouo5VW4vOJBgWfR9HqADJDsmHl2aNxc/2OC+dlXcPzgOOfK7FtknuOfUQWecv5H8aRAw3vLZjQT0tm+hyO1JiRNlZdSCdJUkCdjCmGe2KjY8RzCROhhdhNYM4dbC1Ok5RmmW2tQDAqA5d+QHyeenSgG+p7BLXUxk1KTsSKbFoBM+EH7F2xXACULc0n05Y/4BCXjDMd8NADvoeAjpQEJmijHsgJUkW0Ge8mEYQT5wFD0x2rLS9pN5BPGOGZyLU9DjH7O0Np+HchmxtwDrSZFjzuh5oy9K8t0lHKy1cywpoIFyKSTyx4ErEMbuffVFiOG+/GmZNalw+SZOeudEjONI2lrDwRYq7cyzx8UCLiSxWW/nwIXOeiu4VGtq9cBAmkaNdnsLGDxr5o5qEBvRkLKdTic0O2y+5Tbkv+yApVlTpxSIk89sPgE57DJFLUkqZlPyfIfH6SZN+mFhBxlOXfVJzQswXYFFH8caZS7RaPCmn7UymazwkHNIcRf9NeTlKjmnaZEwUYgqN1atFl3EyqkLgYkp6lvJQj1nO0udQ4kDrE9z1jnBAoqVYK2Vy4JlfERXn/V/VrYnYITfRiBR60yYv+S9bbrCG+pdcrkZoNcJPluM7SYW+mITL1hHpOadvZn550fMr+9DPL3hcXPqIPhnZyoyhDe1FdPDyp1nGtk84l986Z1bCKUssm+AqkdvDm66gphsvtOikawXf216O/IZ8Z1X5Mvo1IYd/W1ESrCqwUuRxMALaDkmUgdK+G9lro/bkVZh2j6OJe3sMO7z2veW66ZiESSMfVZcoVyymvbvoZg99dTuRGbipeaID01QnSnpdz4XS2/Wygw+NGoidMwwD3dlNt5cTZXMTWKnTMYMgDLJ1Vht/nxSpZa92tcrPk7QTVcus7MjLaKOSKRJF5yoJzWWAUeaPISpJcK5frYqLU1aFNrORwpgdA6Mss+Vwqw6tfVgrrCBgtuOVbkLxQ6R2h3smV/p9LpQvlvnHYzYmWrQ75WTIHGTD9qsfRu48ff/5B9zlytaK5MEQVmbAI6EQB8RPkp3q4mpgOpFFjX11RERjiB7/SjYQ7KJSU6ORBAP6Oo+IbmGMUfUhvBkK0AQL04oHawLR3ABwGikC5xOrvsXuJ1sTrDO32N1P+fECLNVHwOq907PCeldwSSNnVd9E9V6YPasWpgfY2tUUqcwhE9U49gusCfasbAsc/cwBQT4QRQ+JXciWMv"};
+  var PREFIX = "ser-key-";
+  function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
+    // A remembered key decrypts while this page is still loading; document.open() at that
+    // point appends to the lock page instead of replacing it, so wait for load first.
+    if (document.readyState !== "complete") {
+      await new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    }
+    document.open(); document.write(page); document.close();
+  }
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
+  }
+  var err = document.getElementById("err"), go = document.getElementById("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
+  document.getElementById("f").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = ""; go.disabled = true; go.textContent = "Checking\u2026";
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
+    }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
+  });
+})();
+</script>
 </body>
 </html>

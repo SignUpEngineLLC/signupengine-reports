@@ -1,31 +1,99 @@
 <!DOCTYPE html>
+<!-- signupengine-reports:locked -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>USTA National Campus</title>
+<title>Reports and previews</title>
 <style>
-  body{margin:0;background:#F5F7F5;color:#0F2A33;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px} .sub{color:#5C7078;margin:0 0 28px}
-  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C7078;margin:28px 0 6px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid #B9D3D9;padding:14px 0}
-  a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
-  small{display:block;color:#5C7078;margin-top:2px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#F5F7F5;color:#0F2A33;
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  form{width:100%;max-width:380px;background:#fff;border:1px solid #B9D3D9;border-top:3px solid #0F2A33;padding:28px 24px}
+  .who{margin:0;color:#5C7078;font-size:13px}
+  h1{font-size:20px;margin:6px 0 20px;line-height:1.25}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9FB2B8;border-radius:0}
+  input[type=password]:focus{outline:2px solid #2E7D8F;outline-offset:1px}
+  .row{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:13px;color:#5C7078}
+  button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:0;background:#2E7D8F;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  .err{color:#A8412F;font-size:13px;min-height:1.2em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>USTA National Campus</h1>
-  <p class="sub">Prepared by SignUpEngine</p>
-  <h2>Page prototypes</h2>
-  <ul>
-    <li><a href="marketing-dashboard/v3/">Marketing dashboard prototype, version 3</a>
-      <small>Prototype with sample data · November 2026</small></li>
-  </ul>
-</div>
+<form id="f" autocomplete="off">
+  <p class="who">Prepared for USTA National Campus</p>
+  <h1>Reports and previews</h1>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" required autofocus>
+  <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+  <button id="go">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+  var P = {"n": 600000, "w": [{"k": "usta-national-campus", "s": "wvfpuileCfy3QlzTuK5uRg==", "i": "FTXAM5viP5PeCbU7", "d": "jPVYSvQLSNPfqjzFIVxQtVHPk5Cff95sPNS1tfGCsC/M2nddvej2zVCfBsekHp0w"}, {"k": "_master", "s": "FAcN8Ry7gLc9cuTVUxM20A==", "i": "AK0Xpcz0mLPCoJcB", "d": "GMXaaTTyb/KwPlDhlvazoYUWgFt4JesLg/f0wch/qvDocTDXggEAfiISaaMusris"}], "i": "NkrrUywUKyKXQx+q", "d": "I8DnJxW5Skrnfw27YMu3Qd1961OuD6K0uad9B2RpvsQ8FqpAOMe5X8XyjgZKq4y/dtz5/8mXgB6Bas3FQI1NN0zzJ8LAUDWlN8cncI1/yjU9gYPoApzP0/oPpkPAs2KyNjY8Lm+8PwkZHT4bL4j3GI9F+xGdr8CNeg5c08yLgB9uSzmI5E190mz7VJn6aCx66e8rvIaU8sYvFnwGUVglLVWyrVWq4naIRg3RkOSFqGSxxztRra8IXFwNGFQ/YH4YRyoNu9zcW5Zp6QOmLdvsy/KLR3pv32h3rZF1nvS/LGYd5cMJYaWfNnUeEBhFxXWCD7ynbx7bkkIfZA6XxFSZneOAqNHeImVRQkutMYx//6iE915ixTfPMaCMtWZ85nLV0aFFA8ZZY0FVQKVAYRP6ObmLO3PyRUj2Eg2YMcd2uQUDABYbnKYNVcpieVBeEe04h2jBLN1aE23klfgcv7nqnhFdwMwvnEWygchT+0bWHup6d3qgrUAU4u3X/QcjvgwC3IaLVwL5gsTAw2R+goVuZFirr2ZTVSrYHZjU8uUyRPRgG/I5maYp6lVO+Ww9RxfITx63k8inQgk+6dkWzoBBoECrw6zAkIHBVzcCLhMCAoUp8dxpRKkNikKILmL+ne/uAqnsxc6651oeLbEQVJM/6Orm3/4SnVLrgZxJirNVZGq4dFTA48nQIdyTWyecDGxHq9b4LamxUj5pO4G1Vy+LXDXhNkU7r0I0ECYf8UAJTZ79WXA/MGFYg9wu4TKigVcDDuVfl97lTbEt3UR/lqqnxUycX+n/0h8wJ7HO3ARnSlLTs6yuVU6FoJErGGeoatjoXT1JcowQMYI4uslDltaTmF+0JziwoZgRIt2dq6DOmKLjyZn5bR73fMKhCajsOsR2bQwCq9ig0AB1WvwIHY2vJap8Ka53hOR9WZx39fqXvwFTKBC0En+z3zbVO7MNdjBhNr4SjVsjU4HVC/c70JLnld0n5JqBNYmKnrMN/b8twxLHNtnYbrxLAHQN6q1suOnI7Zhf5xK9ifaRoMt42tWJ0+QwYNNmLqdzFWq59kJa2dSiajEreGPJf3uWI6Lnd93RDKGGIiROIP4lx5rG06VaY0X6LQZtlNaVtD/stNpcLMhrXRSrfQw3QWcf94zHjuHi8YcMysLvXUTHAr8d6QfztDAS/C6e9id7qEqqB2Ds0AODuYdvV1kFarD3iMf82q2jNsWS36vsikPGLA+FhCwCSJjpZrvj6CRPghez1EvF4ZZ2E34mjkAikxzLSP5g/3+vbVQccIliNRh7RoGw2WHiZaz/y8KuDFGf8zp2/opmEUgcaR3/Ij51UoU5sb0gcYBn2RUeAC5aEmCOQxcihdC1CRXW92ismhgfSLBiwvTNwLGysKzsGxWJONlS0e5UTgPCbc2tcQyCL/WIB2FkUOvC6XV5U966H4LjgdVDBuv5Bx00EJ363epkHyPehOg4z4YFInuT6h6IK/GibQnQJ+1KaxRDRJf5QA4zOoHkCJqeReCW"};
+  var PREFIX = "ser-key-";
+  function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
+    // A remembered key decrypts while this page is still loading; document.open() at that
+    // point appends to the lock page instead of replacing it, so wait for load first.
+    if (document.readyState !== "complete") {
+      await new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    }
+    document.open(); document.write(page); document.close();
+  }
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
+  }
+  var err = document.getElementById("err"), go = document.getElementById("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
+  document.getElementById("f").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = ""; go.disabled = true; go.textContent = "Checking\u2026";
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
+    }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
+  });
+})();
+</script>
 </body>
 </html>

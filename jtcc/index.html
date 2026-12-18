@@ -1,50 +1,99 @@
 <!DOCTYPE html>
+<!-- signupengine-reports:locked -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>JTCC</title>
+<title>Reports and previews</title>
 <style>
-  body{margin:0;background:#F5F7F5;color:#0F2A33;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-  .wrap{max-width:720px;margin:0 auto;padding:48px 16px}
-  h1{margin:0 0 4px} .sub{color:#5C7078;margin:0 0 28px}
-  h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C7078;margin:28px 0 6px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border-top:1px solid #B9D3D9;padding:14px 0}
-  a{color:#2E7D8F;font-weight:600;text-decoration:none} a:hover{text-decoration:underline}
-  .lock{font-size:.85em;margin-left:4px}
-  small{display:block;color:#5C7078;margin-top:2px}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:16px;background:#F5F7F5;color:#0F2A33;
+       font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+  form{width:100%;max-width:380px;background:#fff;border:1px solid #B9D3D9;border-top:3px solid #0F2A33;padding:28px 24px}
+  .who{margin:0;color:#5C7078;font-size:13px}
+  h1{font-size:20px;margin:6px 0 20px;line-height:1.25}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #9FB2B8;border-radius:0}
+  input[type=password]:focus{outline:2px solid #2E7D8F;outline-offset:1px}
+  .row{display:flex;align-items:center;gap:6px;margin:12px 0 18px;font-size:13px;color:#5C7078}
+  button{width:100%;font:inherit;font-weight:600;font-size:15px;padding:11px;border:0;background:#2E7D8F;color:#fff;cursor:pointer}
+  button:disabled{opacity:.6;cursor:progress}
+  .err{color:#A8412F;font-size:13px;min-height:1.2em;margin:10px 0 0}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>JTCC</h1>
-  <p class="sub">Prepared by SignUpEngine</p>
-  <h2>Reports</h2>
-  <ul>
-    <li><a href="2026-09-pcc-camper-retention/">PCC Camper Retention, 2024 to 2026</a>
-      <small>Summers 2024, 2025 and 2026 · prepared 4 September 2026</small></li>
-    <li><a href="2026-10-hp-inquiries/">High Performance Inquiry Form Summary</a>
-      <small>13 June to 22 October 2026 · prepared October 2026</small></li>
-    <li><a href="2026-11-pcc-half-day-vs-full-day/">Potomac Champs Camp 2026: Half Day vs Full Day</a>
-      <small>Summer 2026 enrollment · roster exported 16 November 2026</small></li>
-    <li><a href="2026-11-ltn-program-review/">Learn Tennis Now: Program Review</a>
-      <small>April 2024 to 29 November 2026 · College Park, Chantilly and Potomac</small></li>
-    <li><a href="2026-11-ad-spend/">2026 Ad Spend: Camps, LTN and Membership</a>
-      <small>Meta and Google Ads · 1 January to 29 November 2026</small></li>
-    <li><a href="2026-12-new-player-value/">What the People We Bring In Are Worth Over 24 Months</a>
-      <small>New players 2025 and 2026, projected through 2028 · December 2026</small></li>
-  </ul>
-  <h2>Page prototypes</h2>
-  <ul>
-    <li><a href="hp-live-design/v21/">High Performance restructured prototype (live design), version 21</a> <span class="lock" title="Password protected">&#128274;</span>
-      <small>Page mockup · October 2026</small></li>
-    <li><a href="future-champs-pathway/wireframe-v2/">Future Champs Pathway, wireframe version 2</a>
-      <small>Page wireframe · December 2026</small></li>
-    <li><a href="future-champs-pathway/wireframe/">Future Champs Pathway, wireframe version 1</a> <span class="lock" title="Password protected">&#128274;</span>
-      <small>Page wireframe · December 2026</small></li>
-  </ul>
-</div>
+<form id="f" autocomplete="off">
+  <p class="who">Prepared for JTCC</p>
+  <h1>Reports and previews</h1>
+  <label for="pw">Password</label>
+  <input type="password" id="pw" required autofocus>
+  <div class="row"><input type="checkbox" id="rm" checked><label for="rm" style="margin:0;font-weight:400">Remember on this device</label></div>
+  <button id="go">Open</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+(function(){
+  var P = {"n": 600000, "w": [{"k": "jtcc", "s": "MFWOylKX7vyC+76fobANMw==", "i": "opmRHCJgRsvelMsS", "d": "kLm0b//qMjD8cLnLlZJPM1JWCq0a+5XJRkCTIlD/NL/DASZ5lDq4FjKquKvFdy8P"}, {"k": "_master", "s": "FAcN8Ry7gLc9cuTVUxM20A==", "i": "XXouvOMYhi0u8cPq", "d": "STJgPsoC4M7ofHsWIvUVRM8DHJIisCXoaTnOtjcjtyN06p8gYz4slRhbCPnYPSR1"}], "i": "4aVFg88rqy8nVF0K", "d": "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"};
+  var PREFIX = "ser-key-";
+  function unb64(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+  function stores(){
+    return ["sessionStorage", "localStorage"].map(function(n){ try { return window[n]; } catch (e) { return null; } }).filter(Boolean);
+  }
+  function aes(raw){ return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]); }
+  // Each wrap holds the page key encrypted for one password: the client's or the team's.
+  async function decryptWith(w, raw){
+    var pageKey = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(w.i)}, await aes(raw), unb64(w.d));
+    var buf = await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(P.i)}, await aes(pageKey), unb64(P.d));
+    return new TextDecoder().decode(buf);
+  }
+  async function show(page){
+    // A remembered key decrypts while this page is still loading; document.open() at that
+    // point appends to the lock page instead of replacing it, so wait for load first.
+    if (document.readyState !== "complete") {
+      await new Promise(function(r){ window.addEventListener("load", r, {once:true}); });
+    }
+    document.open(); document.write(page); document.close();
+  }
+  async function derive(pw, w){
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw.trim().toUpperCase()), "PBKDF2", false, ["deriveBits"]);
+    return new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2", salt:unb64(w.s), iterations:P.n, hash:"SHA-256"}, base, 256));
+  }
+  var err = document.getElementById("err"), go = document.getElementById("go");
+  if (!window.crypto || !crypto.subtle) { err.textContent = "This browser can't open protected pages. Try an up-to-date Chrome, Edge, Safari or Firefox."; go.disabled = true; return; }
+  // One password opens all of a client's pages (the team one opens every page), so a saved key is reused.
+  (async function(){
+    for (var w of P.w) for (var s of stores()) {
+      var saved = s.getItem(PREFIX + w.k), page;
+      if (!saved) continue;
+      try { page = await decryptWith(w, unb64(saved)); }
+      catch (e) { s.removeItem(PREFIX + w.k); continue; }
+      return show(page);
+    }
+  })();
+  document.getElementById("f").addEventListener("submit", async function(ev){
+    ev.preventDefault();
+    err.textContent = ""; go.disabled = true; go.textContent = "Checking\u2026";
+    var pw = document.getElementById("pw").value, keep = document.getElementById("rm").checked;
+    var tries = await Promise.all(P.w.map(async function(w){
+      try {
+        var raw = await derive(pw, w);
+        return {w:w, raw:raw, page:await decryptWith(w, raw)};
+      } catch (e) { return null; }
+    }));
+    var hit = tries.filter(Boolean)[0];
+    if (hit) {
+      // Always kept for this tab, so links between pages don't ask again; kept for good only if ticked.
+      var value = btoa(String.fromCharCode.apply(null, hit.raw));
+      try { sessionStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {}
+      if (keep) { try { localStorage.setItem(PREFIX + hit.w.k, value); } catch (e) {} }
+      return show(hit.page);
+    }
+    err.textContent = "That password didn't work. Please try again.";
+    go.disabled = false; go.textContent = "Open";
+    document.getElementById("pw").select();
+  });
+})();
+</script>
 </body>
 </html>
